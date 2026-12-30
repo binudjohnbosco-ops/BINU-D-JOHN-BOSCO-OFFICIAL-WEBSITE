@@ -7870,6 +7870,116 @@ body{--nav-glow:rgba(83,232,255,.22)}
   #siteLoader .loader-logo-frame:after,#siteLoader .loader-mascot:after{animation:none!important}
 }
 
+
+
+/* LOADER FX BOOST — EXTRA DEPTH, LIGHTNING, PARTICLES AND 3D MOTION */
+#siteLoader{
+  background-image:
+    radial-gradient(ellipse at 50% 45%,rgba(24,119,255,.32),transparent 34%),
+    radial-gradient(ellipse at 15% 78%,rgba(0,224,255,.2),transparent 25%),
+    radial-gradient(ellipse at 88% 22%,rgba(143,76,255,.22),transparent 27%),
+    radial-gradient(circle at 8% 18%,rgba(151,239,255,.95) 0 1px,transparent 2px),
+    radial-gradient(circle at 22% 72%,rgba(84,234,255,.8) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 37% 29%,rgba(183,151,255,.9) 0 1px,transparent 2px),
+    radial-gradient(circle at 63% 76%,rgba(84,234,255,.9) 0 1px,transparent 2px),
+    radial-gradient(circle at 79% 41%,rgba(151,239,255,.85) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 94% 83%,rgba(183,151,255,.9) 0 1px,transparent 2px),
+    linear-gradient(180deg,#020611 0%,#071329 52%,#020714 100%)!important;
+  background-size:100% 100%,100% 100%,100% 100%,170px 170px,230px 230px,190px 190px,250px 250px,210px 210px,280px 280px,100% 100%!important;
+  animation:loaderDeepSpaceDrift 24s linear infinite!important;
+}
+#siteLoader .loader-content:after{
+  content:"";position:absolute;z-index:-2;left:50%;bottom:-24%;
+  width:min(110vw,1250px);height:48%;
+  transform:translateX(-50%) perspective(380px) rotateX(66deg);
+  transform-origin:center top;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 54px,rgba(57,208,255,.14) 55px 56px),
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(57,208,255,.13) 35px 36px);
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 92%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 92%);
+  animation:loaderFloorTravel 5s linear infinite;
+  pointer-events:none;
+}
+#siteLoader .loader-info:after{
+  content:"";position:absolute;z-index:-1;left:50%;top:42%;
+  width:min(58vw,570px);aspect-ratio:1;border-radius:50%;
+  border:1px dashed rgba(99,224,255,.32);
+  box-shadow:0 0 38px rgba(45,185,255,.14),inset 0 0 30px rgba(87,117,255,.08);
+  transform:translate(-50%,-50%);
+  animation:loaderRingCounterSpin 28s linear infinite;
+  pointer-events:none;
+}
+#siteLoader .loader-logo-frame{
+  animation:loaderLogoSurge 2.8s ease-in-out infinite!important;
+}
+#siteLoader .loader-logo-frame:before{
+  animation:loaderRingSpin 7s linear infinite!important;
+}
+#siteLoader .loader-logo-frame:after{
+  animation:loaderRingCounterSpin 13s linear infinite!important;
+}
+#siteLoader .loader-track{
+  position:relative;
+  box-shadow:0 0 22px rgba(50,196,255,.28),0 0 55px rgba(50,126,255,.12),inset 0 0 10px rgba(0,0,0,.9)!important;
+}
+#siteLoader .loader-track:before{
+  content:"";position:absolute;z-index:2;top:-5px;bottom:-5px;left:-35%;
+  width:28%;border-radius:30px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+  filter:blur(5px);
+  animation:loaderProgressFlash 2.2s ease-in-out infinite;
+  pointer-events:none;
+}
+#siteLoader .loader-name{
+  animation:loaderTextGlow 3s ease-in-out infinite;
+}
+#siteLoader .loader-role{
+  animation:loaderRoleShine 4s ease-in-out infinite;
+}
+#siteLoader .loader-coordinate{
+  position:relative;
+  animation:loaderCoordinateBlink 2.5s ease-in-out infinite;
+}
+#siteLoader .loader-coordinate:before,
+#siteLoader .loader-coordinate:after{
+  content:"";display:inline-block;width:5px;height:5px;margin:0 10px 1px;
+  border-radius:50%;background:#54eaff;
+  box-shadow:0 0 10px #54eaff,0 0 22px #398cff;
+  animation:loaderDotBeat 1.4s ease-in-out infinite alternate;
+}
+#siteLoader .loader-coordinate:after{background:#a477ff;box-shadow:0 0 10px #a477ff,0 0 22px #398cff;animation-delay:.7s}
+#siteLoader .loader-mascot{
+  animation:mascotFloat 2.2s ease-in-out infinite,loaderMascotGlow 3s ease-in-out infinite!important;
+}
+@keyframes loaderDeepSpaceDrift{
+  0%{background-position:center,center,center,0 0,0 0,0 0,0 0,0 0,0 0,center}
+  100%{background-position:center,center,center,170px 170px,-230px 230px,190px -190px,250px 250px,-210px 210px,280px -280px,center}
+}
+@keyframes loaderFloorTravel{from{background-position:0 0,0 0}to{background-position:0 150px,0 150px}}
+@keyframes loaderRingSpin{to{transform:rotate(360deg)}}
+@keyframes loaderRingCounterSpin{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@keyframes loaderLogoSurge{0%,100%{filter:brightness(1);box-shadow:0 0 32px rgba(84,234,255,.38),0 0 90px rgba(57,140,255,.24)}50%{filter:brightness(1.22);box-shadow:0 0 48px rgba(84,234,255,.62),0 0 125px rgba(57,140,255,.36)}}
+@keyframes loaderProgressFlash{0%{left:-35%;opacity:0}25%{opacity:.8}75%{opacity:.8}100%{left:110%;opacity:0}}
+@keyframes loaderTextGlow{0%,100%{text-shadow:0 0 12px rgba(84,234,255,.18)}50%{text-shadow:0 0 22px rgba(84,234,255,.55),0 0 44px rgba(57,140,255,.28)}}
+@keyframes loaderRoleShine{0%,100%{filter:brightness(.85)}50%{filter:brightness(1.5)}}
+@keyframes loaderCoordinateBlink{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes loaderDotBeat{from{transform:scale(.65);opacity:.55}to{transform:scale(1.35);opacity:1}}
+@keyframes loaderMascotGlow{0%,100%{filter:drop-shadow(0 0 12px rgba(45,178,255,.22))}50%{filter:drop-shadow(0 0 27px rgba(45,210,255,.5))}}
+@media(max-width:600px){
+  #siteLoader .loader-content:after{width:150vw;height:35%;bottom:-14%}
+  #siteLoader .loader-info:after{width:90vw}
+  #siteLoader .loader-coordinate:before,#siteLoader .loader-coordinate:after{margin-inline:4px;width:4px;height:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  #siteLoader,.loader-content:after,#siteLoader .loader-info:after,
+  #siteLoader .loader-logo-frame,#siteLoader .loader-logo-frame:before,
+  #siteLoader .loader-logo-frame:after,#siteLoader .loader-track:before,
+  #siteLoader .loader-name,#siteLoader .loader-role,#siteLoader .loader-coordinate,
+  #siteLoader .loader-coordinate:before,#siteLoader .loader-coordinate:after,
+  #siteLoader .loader-mascot{animation:none!important}
+}
+
 </style>
 
 
