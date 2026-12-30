@@ -5274,6 +5274,19 @@
 @media(prefers-reduced-motion:reduce){#siteLoader .ben10-character{animation:none!important}}
 
 
+/* Avengers-inspired emblems in the loader background */
+#siteLoader .avenger-symbol{position:absolute;display:block;pointer-events:none;opacity:.16;filter:drop-shadow(0 0 10px currentColor);animation:avengerFloat 5.5s ease-in-out infinite}
+#siteLoader .avenger-shield{width:74px;height:74px;left:43%;top:7%;border-radius:50%;border:7px solid #e7edf5;background:radial-gradient(circle,#e7edf5 0 13%,#d93643 14% 31%,#e7edf5 32% 48%,#d93643 49% 67%,#e7edf5 68% 100%);color:#d93643}
+#siteLoader .avenger-shield:after{content:"★";position:absolute;inset:0;display:grid;place-items:center;color:#397acb;font-size:25px}
+#siteLoader .avenger-reactor{right:42%;bottom:7%;width:66px;height:66px;border:5px solid #b9f5ff;border-radius:50%;background:radial-gradient(circle,#efffff 0 12%,#54eaff 14% 24%,#173c56 27% 39%,transparent 42%);box-shadow:inset 0 0 0 7px rgba(84,234,255,.35);color:#54eaff;animation-delay:-1.3s}
+#siteLoader .avenger-hammer{right:5%;top:43%;width:58px;height:68px;transform:rotate(-28deg);animation-delay:-2.4s;color:#c7d4e5}
+#siteLoader .avenger-hammer:before{content:"";position:absolute;left:8px;top:4px;width:43px;height:28px;border:3px solid #c7d4e5;border-radius:5px;background:linear-gradient(135deg,#e6edf5,#71849c)}
+#siteLoader .avenger-hammer:after{content:"";position:absolute;left:25px;top:30px;width:9px;height:39px;border-radius:3px;background:#a8794e}
+#siteLoader .avenger-a{left:5%;top:47%;width:48px;height:48px;border:3px solid #dce8f8;border-radius:50%;display:grid;place-items:center;color:#dce8f8;font:bold 32px/1 Arial,sans-serif;animation-delay:-3.2s}
+@keyframes avengerFloat{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -10px;rotate:5deg}}
+@media(max-width:600px){#siteLoader .avenger-symbol{opacity:.11;scale:.72}#siteLoader .avenger-shield{left:37%;top:3%}#siteLoader .avenger-reactor{right:35%;bottom:3%}#siteLoader .avenger-hammer{right:0;top:47%}#siteLoader .avenger-a{left:0;top:45%}}
+@media(prefers-reduced-motion:reduce){#siteLoader .avenger-symbol{animation:none!important}}
+
 /* Faint Ben 10 alien silhouettes behind the loader content */
 #siteLoader .loader-content{isolation:isolate}
 #siteLoader .ben10-bg-aliens{position:absolute;inset:-8% -5%;z-index:0;pointer-events:none;overflow:hidden}
@@ -5303,7 +5316,7 @@
 
     <div id="siteLoader" role="status" aria-live="polite" aria-label="Loading D. John Bosco portfolio">
         <div class="loader-content">
-            <div class="ben10-bg-aliens" aria-hidden="true"><span class="bg-alien bg-fourarms"></span><span class="bg-alien bg-heatblast"></span><span class="bg-alien bg-diamondhead"></span><span class="bg-alien bg-xlr8"></span></div>
+            <div class="ben10-bg-aliens" aria-hidden="true"><span class="bg-alien bg-fourarms"></span><span class="bg-alien bg-heatblast"></span><span class="bg-alien bg-diamondhead"></span><span class="bg-alien bg-xlr8"></span><span class="avenger-symbol avenger-shield" aria-label="Captain America shield"></span><span class="avenger-symbol avenger-reactor" aria-label="Iron Man arc reactor"></span><span class="avenger-symbol avenger-hammer" aria-label="Thor hammer"></span><span class="avenger-symbol avenger-a" aria-label="Avengers emblem">A</span></div>
             <div class="loader-mascot ben10-mascot" aria-hidden="true">
                 <div class="ben10-speech">HERO TIME!</div>
                 <div class="ben10-character">
