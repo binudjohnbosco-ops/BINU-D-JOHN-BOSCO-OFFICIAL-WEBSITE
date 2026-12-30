@@ -5216,6 +5216,36 @@
 .loader-message{margin-top:25px;color:#a5b3c7;font-size:13px;letter-spacing:.04em}
 .loader-track{width:min(240px,75%);height:3px;margin-top:24px;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.1)}
 .loader-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#398cff,#54eaff,#a477ff);box-shadow:0 0 14px #54eaff;animation:loaderFill 10s linear forwards}
+
+/* FRIENDLY FUTURISTIC WELCOME MASCOT */
+.loader-mascot{position:relative;width:190px;height:168px;margin:0 auto 12px;display:flex;justify-content:center;align-items:flex-end;animation:mascotFloat 2.6s ease-in-out infinite}
+.mascot-speech{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max-content;max-width:min(285px,82vw);padding:9px 13px;border:1px solid rgba(84,234,255,.42);border-radius:14px;background:linear-gradient(135deg,rgba(18,39,76,.96),rgba(34,24,68,.96));box-shadow:0 0 22px rgba(84,234,255,.16);color:#eafaff;font-size:11px;font-weight:700;letter-spacing:.025em;animation:speechGlow 2.5s ease-in-out infinite}
+.mascot-speech:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#1b2850;border-right:1px solid rgba(84,234,255,.4);border-bottom:1px solid rgba(84,234,255,.4);transform:translateX(-50%) rotate(45deg)}
+.mascot-head{position:absolute;bottom:61px;z-index:2;width:91px;height:69px;border:3px solid #8cecff;border-radius:27px 27px 23px 23px;background:linear-gradient(145deg,#f7fdff,#a8dfff 72%,#78a9ff);box-shadow:0 0 24px rgba(84,234,255,.4),inset 0 -7px 0 rgba(57,140,255,.12)}
+.mascot-antenna{position:absolute;bottom:128px;left:calc(50% - 2px);width:4px;height:17px;border-radius:5px;background:#8cecff}
+.mascot-antenna:after{content:"";position:absolute;top:-7px;left:-4px;width:12px;height:12px;border-radius:50%;background:#b78aff;box-shadow:0 0 13px #a477ff;animation:antennaBlink 1.3s ease-in-out infinite}
+.mascot-ear{position:absolute;top:23px;width:10px;height:23px;border-radius:8px;background:#398cff;border:2px solid #9ceeff}
+.mascot-ear-left{left:-10px}.mascot-ear-right{right:-10px}
+.mascot-eye{position:absolute;top:24px;width:9px;height:12px;border-radius:50%;background:#15294a;box-shadow:0 0 0 3px rgba(57,140,255,.13);animation:mascotBlink 4s infinite}
+.mascot-eye-left{left:24px}.mascot-eye-right{right:24px}
+.mascot-smile{position:absolute;left:50%;top:43px;width:19px;height:9px;border-bottom:3px solid #398cff;border-radius:0 0 16px 16px;transform:translateX(-50%)}
+.mascot-cheek{position:absolute;top:42px;width:9px;height:5px;border-radius:50%;background:#ff9fb6;opacity:.8}
+.mascot-cheek-left{left:12px}.mascot-cheek-right{right:12px}
+.mascot-body{position:absolute;bottom:13px;width:55px;height:48px;border:3px solid #8cecff;border-radius:15px 15px 12px 12px;background:linear-gradient(145deg,#398cff,#263f8a);box-shadow:0 0 18px rgba(57,140,255,.3)}
+.mascot-core{position:absolute;left:50%;top:50%;width:15px;height:15px;border:2px solid #d7fbff;border-radius:50%;background:#54eaff;box-shadow:0 0 12px #54eaff;transform:translate(-50%,-50%);animation:corePulse 1.5s ease-in-out infinite}
+.mascot-arm{position:absolute;z-index:1;top:101px;width:12px;height:37px;border:2px solid #9ceeff;border-radius:10px;background:#398cff;transform-origin:top center}
+.mascot-arm-left{left:calc(50% - 37px);transform:rotate(28deg)}
+.mascot-arm-right{right:calc(50% - 37px);transform:rotate(-28deg);animation:mascotWave .75s ease-in-out infinite alternate}
+.mascot-foot{position:absolute;bottom:5px;width:20px;height:12px;border-radius:9px;background:#8cecff;box-shadow:0 0 10px rgba(84,234,255,.25)}
+.mascot-foot-left{left:calc(50% - 23px)}.mascot-foot-right{right:calc(50% - 23px)}
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes mascotWave{from{transform:rotate(-28deg)}to{transform:rotate(-105deg)}}
+@keyframes mascotBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes antennaBlink{50%{opacity:.45;transform:scale(.75)}}
+@keyframes corePulse{50%{transform:translate(-50%,-50%) scale(1.25);opacity:.7}}
+@keyframes speechGlow{50%{box-shadow:0 0 28px rgba(84,234,255,.3)}}
+@media(max-width:480px){.loader-mascot{transform:scale(.9);transform-origin:bottom center;margin-bottom:3px}.mascot-speech{font-size:10px;padding:8px 10px}.loader-name{margin-top:23px}}
+
 .loader-coordinate{margin-top:15px;color:rgba(165,179,199,.48);font-size:9px;letter-spacing:.2em}
 @keyframes loaderOrbit{to{transform:rotate(360deg)}}
 @keyframes loaderPulse{50%{transform:scale(1.045);box-shadow:0 0 38px rgba(84,234,255,.38),0 0 90px rgba(57,140,255,.2)}}
@@ -5230,6 +5260,24 @@
 
     <div id="siteLoader" role="status" aria-live="polite" aria-label="Loading D. John Bosco portfolio">
         <div class="loader-content">
+            <div class="loader-mascot" aria-hidden="true">
+                <div class="mascot-speech">Hello! Welcome to John's official website.</div>
+                <div class="mascot-antenna"></div>
+                <div class="mascot-head">
+                    <span class="mascot-ear mascot-ear-left"></span>
+                    <span class="mascot-ear mascot-ear-right"></span>
+                    <span class="mascot-eye mascot-eye-left"></span>
+                    <span class="mascot-eye mascot-eye-right"></span>
+                    <span class="mascot-smile"></span>
+                    <span class="mascot-cheek mascot-cheek-left"></span>
+                    <span class="mascot-cheek mascot-cheek-right"></span>
+                </div>
+                <div class="mascot-body"><span class="mascot-core"></span></div>
+                <span class="mascot-arm mascot-arm-left"></span>
+                <span class="mascot-arm mascot-arm-right"></span>
+                <span class="mascot-foot mascot-foot-left"></span>
+                <span class="mascot-foot mascot-foot-right"></span>
+            </div>
             <div class="loader-logo-frame">
                 <img src="./photos/image.jpg" alt="D. John Bosco logo">
             </div>
