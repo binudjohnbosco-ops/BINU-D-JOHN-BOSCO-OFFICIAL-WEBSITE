@@ -5025,8 +5025,9 @@
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
 
-            <a class="navbar-brand" href="#home">
-                JOHN<span>.</span>
+            <a class="navbar-brand brand-mark" href="#home" aria-label="D. John Bosco — Home">
+                <span class="brand-logo-wrap"><img src="./photos/image.jpg" alt="D. John Bosco logo"></span>
+                <span class="brand-wordmark"><strong>D. JOHN BOSCO</strong><small>CREATIVE DEVELOPER</small></span>
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
@@ -7268,6 +7269,52 @@ body{--nav-glow:rgba(83,232,255,.22)}
  .navbar,.navbar-brand,.navbar-nav .nav-link,.navbar-nav .nav-link:before,.navbar-nav .nav-link:after,
  .navbar-toggler-icon,.navbar-toggler-icon:before,.navbar-toggler-icon:after{transition:none!important}
 }
+
+
+/* NOVA DOCK NAVIGATION — LOGO-LED EDITION */
+.navbar{min-height:86px!important;padding:13px 0!important;background:rgba(7,11,23,.58)!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
+.navbar:before{content:"";position:absolute;inset:8px 2.2%;border-radius:22px;background:linear-gradient(105deg,rgba(17,29,54,.96),rgba(12,18,37,.91) 58%,rgba(25,17,51,.94));border:1px solid rgba(115,151,255,.25);box-shadow:0 15px 45px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07);pointer-events:none}
+.navbar:after{content:"";position:absolute;left:8%;right:8%;bottom:8px;height:1px;background:linear-gradient(90deg,transparent,#437cff 25%,#69e9ff 52%,#9d72ff 78%,transparent);opacity:.72;pointer-events:none}
+.navbar>.container{position:relative;z-index:1;max-width:1320px;padding-left:clamp(22px,4vw,58px);padding-right:clamp(22px,4vw,58px)}
+.navbar .navbar-brand.brand-mark{display:flex!important;align-items:center;gap:12px;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#fff!important;text-decoration:none;white-space:nowrap;transition:transform .3s ease!important}
+.navbar .navbar-brand.brand-mark:hover{transform:translateY(-2px)}
+.brand-logo-wrap{position:relative;display:grid;place-items:center;width:53px;height:53px;flex:0 0 53px;padding:3px;border-radius:15px;background:linear-gradient(135deg,#54eaff,#477bff 52%,#a66cff);box-shadow:0 0 0 1px rgba(255,255,255,.15),0 0 24px rgba(67,132,255,.27)}
+.brand-logo-wrap:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(100,206,255,.22);border-radius:19px;transform:rotate(8deg);transition:transform .4s ease}
+.brand-mark:hover .brand-logo-wrap:after{transform:rotate(0deg) scale(1.06)}
+.brand-logo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.brand-wordmark{display:flex;flex-direction:column;gap:3px;line-height:1.1}
+.brand-wordmark strong{font-size:13px;letter-spacing:.15em;font-weight:800;color:#f4f7ff}
+.brand-wordmark small{font-size:8px;letter-spacing:.23em;font-weight:700;color:#7fdfff}
+.navbar .navbar-collapse{justify-content:flex-end}
+.navbar .navbar-nav{align-items:center;gap:5px;padding:6px;border:1px solid rgba(126,151,255,.2);border-radius:16px;background:rgba(5,10,24,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.navbar .navbar-nav .nav-link{position:relative;display:flex;align-items:center;justify-content:center;padding:11px 14px!important;margin:0!important;border:1px solid transparent;border-radius:10px;color:#b9c7e3!important;font-size:11px!important;font-weight:750!important;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;overflow:hidden;transition:color .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease!important}
+.navbar .navbar-nav .nav-link:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(54,123,255,.24),rgba(75,226,255,.12),rgba(155,102,255,.2));opacity:0;transition:opacity .25s ease;z-index:-1}
+.navbar .navbar-nav .nav-link:after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:5px;background:linear-gradient(90deg,#4e83ff,#69eaff,#a477ff);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.navbar .navbar-nav .nav-link:hover,.navbar .navbar-nav .nav-link:focus-visible{color:#fff!important;border-color:rgba(104,207,255,.22);box-shadow:0 5px 20px rgba(52,117,255,.12);transform:translateY(-1px)}
+.navbar .navbar-nav .nav-link:hover:before,.navbar .navbar-nav .nav-link:focus-visible:before{opacity:1}
+.navbar .navbar-nav .nav-link:hover:after,.navbar .navbar-nav .nav-link:focus-visible:after{transform:scaleX(1)}
+.navbar .navbar-toggler{width:46px;height:46px;border:1px solid rgba(111,163,255,.42)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(49,111,255,.22),rgba(129,81,255,.2))!important;box-shadow:0 0 22px rgba(70,130,255,.15);padding:0!important}
+.navbar .navbar-toggler-icon{filter:none!important;background-image:none!important;position:relative;width:19px;height:2px;background:#a9edff;border-radius:4px;box-shadow:0 0 10px #438cff}
+.navbar .navbar-toggler-icon:before,.navbar .navbar-toggler-icon:after{content:"";position:absolute;left:0;width:19px;height:2px;background:#a9edff;border-radius:4px;transition:.25s}
+.navbar .navbar-toggler-icon:before{top:-6px}.navbar .navbar-toggler-icon:after{top:6px}
+.navbar .navbar-toggler[aria-expanded=true] .navbar-toggler-icon{background:transparent;box-shadow:none}
+.navbar .navbar-toggler[aria-expanded=true] .navbar-toggler-icon:before{top:0;transform:rotate(45deg)}
+.navbar .navbar-toggler[aria-expanded=true] .navbar-toggler-icon:after{top:0;transform:rotate(-45deg)}
+@media(max-width:991.98px){
+ .navbar{min-height:78px!important;padding:10px 0!important}.navbar:before{inset:6px 12px;border-radius:18px}.navbar:after{left:10%;right:10%;bottom:6px}
+ .navbar>.container{padding-left:22px;padding-right:22px}
+ .navbar .navbar-collapse{flex-basis:100%;margin:13px 0 5px;padding:12px;border:1px solid rgba(111,163,255,.28);border-radius:17px;background:linear-gradient(145deg,rgba(11,20,43,.98),rgba(19,16,43,.98));box-shadow:0 18px 45px rgba(0,0,0,.4);backdrop-filter:blur(20px)}
+ .navbar .navbar-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0;border:0;background:none;box-shadow:none}
+ .navbar .navbar-nav .nav-link{justify-content:flex-start;padding:13px 12px!important;border:1px solid rgba(132,157,220,.12);background:rgba(255,255,255,.025);font-size:10px!important}
+ .navbar .navbar-nav .nav-link:after{left:12px;right:auto;width:28px}
+}
+@media(max-width:480px){
+ .brand-logo-wrap{width:45px;height:45px;flex-basis:45px;border-radius:13px}.brand-logo-wrap img{border-radius:10px}
+ .brand-wordmark strong{font-size:11px;letter-spacing:.12em}.brand-wordmark small{font-size:7px;letter-spacing:.16em}
+ .navbar>.container{padding-left:19px;padding-right:19px}
+ .navbar .navbar-nav{grid-template-columns:1fr 1fr}.navbar .navbar-nav .nav-link{font-size:9px!important;padding:12px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){.navbar,.brand-mark,.brand-logo-wrap:after,.navbar .nav-link,.navbar .nav-link:before,.navbar .nav-link:after{transition:none!important}}
 
 </style>
 
