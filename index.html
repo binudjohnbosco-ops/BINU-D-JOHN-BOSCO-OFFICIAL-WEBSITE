@@ -5273,6 +5273,29 @@
 @media(max-width:360px){#siteLoader .ben10-mascot{left:-18px;transform:translateY(-50%) scale(.62)}}
 @media(prefers-reduced-motion:reduce){#siteLoader .ben10-character{animation:none!important}}
 
+
+/* Faint Ben 10 alien silhouettes behind the loader content */
+#siteLoader .loader-content{isolation:isolate}
+#siteLoader .ben10-bg-aliens{position:absolute;inset:-8% -5%;z-index:0;pointer-events:none;overflow:hidden}
+#siteLoader .bg-alien{position:absolute;display:block;width:66px;height:116px;opacity:.19;filter:drop-shadow(0 0 12px currentColor);animation:alienDrift 4.5s ease-in-out infinite}
+#siteLoader .bg-alien:before{content:"";position:absolute;left:20px;top:3px;width:27px;height:27px;border-radius:45% 45% 38% 38%;background:currentColor;box-shadow:0 27px 0 -8px currentColor}
+#siteLoader .bg-alien:after{content:"";position:absolute;left:12px;top:35px;width:43px;height:48px;border-radius:14px 14px 9px 9px;background:currentColor;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+#siteLoader .bg-fourarms{left:9%;top:13%;color:#a6ee55;transform:scale(1.05)}
+#siteLoader .bg-fourarms:before{width:34px;height:30px;left:16px;border-radius:42% 42% 30% 30%;box-shadow:0 30px 0 -7px currentColor, -10px 4px 0 -4px currentColor, 10px 4px 0 -4px currentColor}
+#siteLoader .bg-fourarms:after{left:8px;width:50px;height:55px;border-radius:13px;background:currentColor;box-shadow:-12px 20px 0 -7px currentColor,12px 20px 0 -7px currentColor}
+#siteLoader .bg-heatblast{right:12%;top:8%;color:#ff925d;animation-delay:-1.2s;transform:scale(.9)}
+#siteLoader .bg-heatblast:before{clip-path:polygon(50% 0,65% 22%,100% 0,83% 50%,100% 90%,50% 100%,0 90%,17% 50%,0 0,35% 22%);border-radius:0}
+#siteLoader .bg-diamondhead{left:24%;bottom:2%;color:#69e6e5;animation-delay:-2.1s;transform:scale(.78)}
+#siteLoader .bg-diamondhead:before{border-radius:4px 4px 12px 12px;clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)}
+#siteLoader .bg-diamondhead:after{border-radius:5px;background:currentColor;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+#siteLoader .bg-xlr8{right:23%;bottom:0;color:#7ba8ff;animation-delay:-3s;transform:scale(.72) skew(-7deg)}
+#siteLoader .bg-xlr8:before{border-radius:50% 50% 10% 10%;transform:rotate(-12deg)}
+#siteLoader .bg-xlr8:after{border-radius:18px 5px 18px 5px;transform:skew(-10deg)}
+@keyframes alienDrift{0%,100%{translate:0 0}50%{translate:0 -12px}}
+#siteLoader .loader-info,#siteLoader .ben10-mascot{position:relative;z-index:2}
+@media(max-width:600px){#siteLoader .bg-alien{opacity:.12;scale:.72}#siteLoader .bg-fourarms{left:1%;top:5%}#siteLoader .bg-heatblast{right:0;top:5%}#siteLoader .bg-diamondhead{left:8%;bottom:0}#siteLoader .bg-xlr8{right:4%;bottom:0}}
+@media(prefers-reduced-motion:reduce){#siteLoader .bg-alien{animation:none!important}}
+
 </style>
 </head>
 
@@ -5280,6 +5303,7 @@
 
     <div id="siteLoader" role="status" aria-live="polite" aria-label="Loading D. John Bosco portfolio">
         <div class="loader-content">
+            <div class="ben10-bg-aliens" aria-hidden="true"><span class="bg-alien bg-fourarms"></span><span class="bg-alien bg-heatblast"></span><span class="bg-alien bg-diamondhead"></span><span class="bg-alien bg-xlr8"></span></div>
             <div class="loader-mascot ben10-mascot" aria-hidden="true">
                 <div class="ben10-speech">HERO TIME!</div>
                 <div class="ben10-character">
