@@ -5215,11 +5215,11 @@
 .loader-role{color:#7deaff;font-size:10px;font-weight:700;letter-spacing:.32em;text-transform:uppercase}
 .loader-message{margin-top:25px;color:#a5b3c7;font-size:13px;letter-spacing:.04em}
 .loader-track{width:min(240px,75%);height:3px;margin-top:24px;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.1)}
-.loader-track span{display:block;width:42%;height:100%;border-radius:10px;background:linear-gradient(90deg,#398cff,#54eaff,#a477ff);box-shadow:0 0 14px #54eaff;animation:loaderProgress 1.5s ease-in-out infinite}
+.loader-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#398cff,#54eaff,#a477ff);box-shadow:0 0 14px #54eaff;animation:loaderFill 10s linear forwards}
 .loader-coordinate{margin-top:15px;color:rgba(165,179,199,.48);font-size:9px;letter-spacing:.2em}
 @keyframes loaderOrbit{to{transform:rotate(360deg)}}
 @keyframes loaderPulse{50%{transform:scale(1.045);box-shadow:0 0 38px rgba(84,234,255,.38),0 0 90px rgba(57,140,255,.2)}}
-@keyframes loaderProgress{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
+@keyframes loaderFill{from{width:0}to{width:100%}}
 @media(max-width:480px){.loader-logo-frame{width:94px;height:94px;border-radius:25px}.loader-logo-frame img{border-radius:22px}.loader-message{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#siteLoader:before,#siteLoader:after,.loader-logo-frame,.loader-logo-frame:before,.loader-track span{animation:none!important}}
 
@@ -7553,24 +7553,19 @@ body{--nav-glow:rgba(83,232,255,.22)}
     (() => {
       const loader = document.getElementById('siteLoader');
       if (!loader) return;
-      let minimumTimePassed = false;
+      let tenSecondsPassed = false;
       let pageReady = document.readyState === 'complete';
       let dismissed = false;
       const dismiss = () => {
-        if (dismissed || !minimumTimePassed || !pageReady) return;
+        if (dismissed || !tenSecondsPassed || !pageReady) return;
         dismissed = true;
         loader.classList.add('loader-hidden');
         window.setTimeout(() => loader.remove(), 900);
       };
-      window.setTimeout(() => { minimumTimePassed = true; dismiss(); }, 1450);
+      window.setTimeout(() => { tenSecondsPassed = true; dismiss(); }, 10000);
       if (!pageReady) {
         window.addEventListener('load', () => { pageReady = true; dismiss(); }, { once:true });
       }
-      window.setTimeout(() => {
-        pageReady = true;
-        minimumTimePassed = true;
-        dismiss();
-      }, 5000);
     })();
     </script>
 
