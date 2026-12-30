@@ -5007,6 +5007,78 @@
             *,*:before,*:after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         }
 
+
+        
+        /* HERO PROFILE LOGO — NEW FUTURISTIC FRAME (image kept unchanged) */
+        .hero-image .image-ring {
+            position: relative;
+            isolation: isolate;
+            width: min(360px, 76vw);
+            aspect-ratio: 1;
+            padding: 8px;
+            border-radius: 30px;
+            background: conic-gradient(from 0deg, #54eaff, #477bff 24%, #a66cff 48%, #54eaff 72%, #477bff);
+            box-shadow: 0 0 28px rgba(84,234,255,.24), 0 0 75px rgba(71,123,255,.16);
+            animation: heroLogoOrbit 12s linear infinite;
+        }
+        .hero-image .image-ring:before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -17px;
+            border: 1px solid rgba(111,225,255,.36);
+            border-radius: 39px;
+            transform: rotate(8deg);
+            box-shadow: 0 0 24px rgba(84,234,255,.08), inset 0 0 22px rgba(84,234,255,.035);
+            animation: heroLogoCounter 18s linear infinite;
+            pointer-events: none;
+        }
+        .hero-image .image-ring:after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -29px;
+            border: 1px dashed rgba(153,125,255,.42);
+            border-radius: 48px;
+            transform: rotate(-9deg);
+            animation: heroLogoOrbit 26s linear infinite;
+            pointer-events: none;
+        }
+        .hero-image .image-inner {
+            position: relative;
+            border-radius: 23px;
+            border: 4px solid #080d18;
+            background: #101b2d;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+        }
+        .hero-image .image-inner:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            background: linear-gradient(135deg,rgba(84,234,255,.13),transparent 42%,rgba(166,108,255,.12));
+            pointer-events: none;
+        }
+        .hero-image .image-inner img {
+            display: block;
+            object-fit: cover;
+            animation: none;
+            transform: none;
+            border-radius: 18px;
+        }
+        @keyframes heroLogoOrbit { to { transform: rotate(360deg); } }
+        @keyframes heroLogoCounter { to { transform: rotate(-352deg); } }
+        @media (max-width: 600px) {
+            .hero-image .image-ring { width: min(290px, 72vw); padding: 7px; border-radius: 25px; }
+            .hero-image .image-ring:before { inset: -12px; border-radius: 31px; }
+            .hero-image .image-ring:after { inset: -21px; border-radius: 38px; }
+            .hero-image .image-inner { border-radius: 19px; }
+            .hero-image .image-inner img { border-radius: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-image .image-ring, .hero-image .image-ring:before, .hero-image .image-ring:after { animation: none; }
+        }
+
 </style>
 </head>
 
