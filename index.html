@@ -6097,12 +6097,17 @@
                     <p>Being part of the ensemble cast of TEENZ is a memorable part of my creative and acting journey.</p>
                 </div>
                 <div class="teenz-role-card">
-                    <div class="teenz-role-icon"><i class="bi bi-person-badge"></i></div>
-                    <div>
-                        <span class="teenz-role-kicker">CAST MEMBER</span>
+                    <div class="teenz-role-portrait">
+                        <img src="./photos/john.jpeg" alt="D. John Bosco — personal portrait" loading="lazy">
+                        <span class="teenz-portrait-caption">ON SCREEN · TEENZ</span>
+                    </div>
+                    <div class="teenz-role-copy">
+                        <span class="teenz-role-kicker">A PERSONAL FILM CREDIT</span>
                         <h4>D. JOHN BOSCO</h4>
-                        <p class="teenz-character">Character: <strong>SARVESH</strong></p>
-                        <p>TEENZ features a group of young performers at the centre of its story. D. John Bosco is credited in the cast as Sarvesh. This portfolio section celebrates that screen credit and the experience of being part of the film.</p>
+                        <p class="teenz-character">Portraying <strong>SARVESH</strong></p>
+                        <p>Being part of <strong>TEENZ</strong> as Sarvesh is a special milestone in my creative journey. It gave me the opportunity to be part of a feature-film production and experience the teamwork, preparation and creativity that come together behind a movie.</p>
+                        <p>Working on a film directed by <strong>Radhakrishnan Parthiban</strong> made this experience especially memorable. I value this opportunity not only as a screen credit, but also as an important step in my interest in acting, storytelling and cinema.</p>
+                        <p class="teenz-role-signoff">A memorable character. An unforgettable learning experience. A chapter I will always be proud to share.</p>
                     </div>
                 </div>
             </div>
@@ -7042,6 +7047,121 @@
 @media(max-width:850px){#cinema-universe .teenz-hero{grid-template-columns:1fr}#cinema-universe .teenz-hero-art{min-height:300px}#cinema-universe .teenz-story-grid{grid-template-columns:1fr}#cinema-universe .teenz-highlight-grid{grid-template-columns:1fr 1fr}#cinema-universe .teenz-credits-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){#cinema-universe.teenz-feature-section{padding:75px 0}#cinema-universe .teenz-container{width:calc(100% - 28px)}#cinema-universe .teenz-heading{margin-bottom:35px}#cinema-universe .teenz-hero{padding:25px 19px;gap:22px;border-radius:22px}#cinema-universe .teenz-hero h3{font-size:clamp(4.5rem,22vw,7rem)}#cinema-universe .teenz-quickfacts{grid-template-columns:1fr 1fr;margin-bottom:60px}#cinema-universe .teenz-quickfacts>div{padding:16px 13px}#cinema-universe .teenz-quickfacts strong{font-size:11px}#cinema-universe .teenz-highlight-grid,#cinema-universe .teenz-credits-grid{grid-template-columns:1fr}#cinema-universe .teenz-story-image{min-height:280px}#cinema-universe .teenz-role-card{grid-template-columns:1fr}#cinema-universe .teenz-block{margin:55px 0}}
 @media(prefers-reduced-motion:reduce){#cinema-universe:after,#cinema-universe .teenz-hero:before,#cinema-universe .teenz-poster-frame{animation:none!important}#cinema-universe *{scroll-behavior:auto!important;transition:none!important}}
+
+/* TEENZ — CLASSIC CINEMA EDITION */
+#cinema-universe.teenz-feature-section{
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:clamp(76px,8vw,120px) 0;
+  background:linear-gradient(180deg,#100f10 0%,#171311 48%,#0d0c0c 100%);
+  color:#eee6d8;
+}
+#cinema-universe:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 12% 8%,rgba(151,105,56,.16),transparent 38%),
+             radial-gradient(ellipse at 88% 42%,rgba(104,42,39,.13),transparent 40%);
+}
+#cinema-universe .teenz-heading{text-align:center;max-width:850px;margin:0 auto 58px}
+#cinema-universe .teenz-eyebrow,#cinema-universe .teenz-section-label,
+#cinema-universe .teenz-role-kicker{color:#c6a36d;letter-spacing:.2em;font-size:.72rem;font-weight:700}
+#cinema-universe .teenz-heading h2,#cinema-universe .teenz-section-heading h3,
+#cinema-universe .teenz-story-copy h3,#cinema-universe .teenz-closing h3{
+  font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.035em;color:#f3eadb
+}
+#cinema-universe .teenz-heading h2{font-size:clamp(2.5rem,6vw,5rem)}
+#cinema-universe .teenz-heading h2 span,#cinema-universe .teenz-section-heading h3 span,
+#cinema-universe .teenz-story-copy h3 span{color:#c6a36d}
+#cinema-universe .teenz-heading p,#cinema-universe .teenz-section-heading p,
+#cinema-universe .teenz-story-copy p{color:#c8bdae;line-height:1.9}
+#cinema-universe .teenz-hero{
+  display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(28px,5vw,72px);
+  padding:clamp(28px,5vw,68px);border:1px solid rgba(198,163,109,.34);
+  border-radius:5px;background:linear-gradient(135deg,rgba(45,35,29,.94),rgba(19,17,16,.98));
+  box-shadow:0 28px 75px rgba(0,0,0,.35)
+}
+#cinema-universe .teenz-hero h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(5rem,13vw,10rem);line-height:.9;letter-spacing:-.07em;color:#e8d4b0;text-shadow:0 8px 35px rgba(198,163,109,.2)}
+#cinema-universe .teenz-topline{color:#c6a36d;letter-spacing:.2em;font-size:.72rem}
+#cinema-universe .teenz-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:#d5c5ad;font-size:.76rem;letter-spacing:.1em}
+#cinema-universe .teenz-meta i{width:4px;height:4px;border-radius:50%;background:#c6a36d}
+#cinema-universe .teenz-hero-copy>p{max-width:620px;color:#d0c5b7;line-height:1.9}
+#cinema-universe .teenz-btn{border-radius:2px;letter-spacing:.09em;font-size:.72rem}
+#cinema-universe .teenz-btn-primary{background:#b18a54;color:#15110d;border:1px solid #b18a54}
+#cinema-universe .teenz-btn-outline{border:1px solid rgba(198,163,109,.6);color:#e8d4b0}
+#cinema-universe .teenz-poster-frame{padding:10px;background:#e8dcc8;border:1px solid #c6a36d;box-shadow:16px 18px 0 rgba(198,163,109,.13);transform:rotate(1deg)}
+#cinema-universe .teenz-poster-frame img{display:block;width:100%;max-height:460px;object-fit:cover;aspect-ratio:1/1}
+#cinema-universe .teenz-art-caption{display:block;text-align:center;margin-top:22px;color:#c6a36d;letter-spacing:.22em;font-size:.68rem}
+#cinema-universe .teenz-quickfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 76px;border-top:1px solid rgba(198,163,109,.35);border-bottom:1px solid rgba(198,163,109,.35)}
+#cinema-universe .teenz-quickfacts>div{padding:22px 18px;border-right:1px solid rgba(198,163,109,.2)}
+#cinema-universe .teenz-quickfacts>div:last-child{border:0}
+#cinema-universe .teenz-quickfacts span{display:block;color:#bca98e;font-size:.65rem;letter-spacing:.16em;margin-bottom:8px}
+#cinema-universe .teenz-quickfacts strong{color:#f0e4d1;font-size:.82rem;line-height:1.5}
+#cinema-universe .teenz-block{margin:76px 0}
+#cinema-universe .teenz-section-heading{max-width:780px;margin-bottom:28px}
+#cinema-universe .teenz-section-heading h3,#cinema-universe .teenz-story-copy h3{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.1}
+#cinema-universe .teenz-story-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(25px,5vw,65px);align-items:center}
+#cinema-universe .teenz-story-image{position:relative;min-height:380px;border:1px solid rgba(198,163,109,.45);overflow:hidden}
+#cinema-universe .teenz-story-image img{width:100%;height:100%;min-height:380px;object-fit:cover;filter:sepia(.12) contrast(1.04)}
+#cinema-universe .teenz-image-tag{position:absolute;left:16px;bottom:16px;padding:10px 13px;background:rgba(15,13,12,.84);color:#e8d4b0;font-size:.67rem;letter-spacing:.12em}
+#cinema-universe .teenz-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+#cinema-universe .teenz-tags span{border:1px solid rgba(198,163,109,.45);padding:8px 12px;color:#d7bd96;font-size:.65rem;letter-spacing:.12em}
+#cinema-universe .teenz-highlight-grid,#cinema-universe .teenz-credits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#cinema-universe .teenz-highlight-card,#cinema-universe .teenz-credits-grid article{
+  padding:26px;background:linear-gradient(145deg,rgba(49,38,31,.78),rgba(23,20,18,.88));
+  border:1px solid rgba(198,163,109,.24);border-radius:3px;transition:transform .35s ease,border-color .35s ease,background .35s ease
+}
+#cinema-universe .teenz-highlight-card:hover,#cinema-universe .teenz-credits-grid article:hover{transform:translateY(-6px);border-color:#c6a36d;background:rgba(63,46,34,.85)}
+#cinema-universe .teenz-highlight-index{color:#c6a36d;font-size:.65rem;letter-spacing:.14em}
+#cinema-universe .teenz-highlight-icon{font-size:1.6rem;color:#d8b77f;margin:22px 0}
+#cinema-universe .teenz-highlight-card h4{font-family:Georgia,serif;color:#f0e4d1;font-size:1.35rem}
+#cinema-universe .teenz-highlight-card p,#cinema-universe .teenz-cast-note{color:#c8bdae;line-height:1.8;font-size:.93rem}
+#cinema-universe .teenz-role-card{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,58px);align-items:center;padding:clamp(22px,4vw,48px);background:#e8dfd1;color:#2a211a;border:1px solid #c6a36d;border-radius:3px;box-shadow:0 24px 65px rgba(0,0,0,.25)}
+#cinema-universe .teenz-role-portrait{position:relative;max-width:340px;margin:auto;border:8px solid #f7f0e5;box-shadow:0 10px 35px rgba(40,26,16,.2)}
+#cinema-universe .teenz-role-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 24%}
+#cinema-universe .teenz-portrait-caption{display:block;padding:11px 8px;text-align:center;background:#211a16;color:#dfc69e;font-size:.63rem;letter-spacing:.16em}
+#cinema-universe .teenz-role-copy .teenz-role-kicker{color:#8b6337}
+#cinema-universe .teenz-role-copy h4{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.2rem);color:#2a211a;margin:12px 0}
+#cinema-universe .teenz-role-copy p{color:#514438;line-height:1.9}
+#cinema-universe .teenz-role-copy .teenz-character{color:#77532f;font-weight:600;letter-spacing:.08em}
+#cinema-universe .teenz-role-copy .teenz-role-signoff{padding-top:15px;border-top:1px solid rgba(91,65,38,.25);font-family:Georgia,serif;font-style:italic;color:#785b3b}
+#cinema-universe .teenz-credits-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cinema-universe .teenz-credits-grid article{display:flex;flex-direction:column;gap:10px}
+#cinema-universe .teenz-credits-grid article i{font-size:1.4rem;color:#c6a36d}
+#cinema-universe .teenz-credits-grid article span{font-size:.65rem;letter-spacing:.15em;color:#c6a36d}
+#cinema-universe .teenz-credits-grid article strong{font-family:Georgia,serif;font-size:1.1rem;color:#eee3d2}
+#cinema-universe .teenz-cast-note{margin-top:20px}
+#cinema-universe .teenz-video-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(198,163,109,.5);background:#050505}
+#cinema-universe .teenz-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#cinema-universe .teenz-trailer-link{display:inline-block;margin-top:17px;color:#d4b47e;letter-spacing:.12em;font-size:.7rem}
+#cinema-universe .teenz-closing{text-align:center;padding:clamp(30px,6vw,65px);border-top:1px solid rgba(198,163,109,.35);border-bottom:1px solid rgba(198,163,109,.35)}
+#cinema-universe .teenz-closing>i{font-size:2rem;color:#c6a36d}
+#cinema-universe .teenz-closing p{color:#c8bdae}
+@media(max-width:900px){
+ #cinema-universe .teenz-hero{grid-template-columns:1fr 1fr}
+ #cinema-universe .teenz-quickfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cinema-universe .teenz-quickfacts>div:nth-child(2){border-right:0}
+ #cinema-universe .teenz-quickfacts>div:nth-child(-n+2){border-bottom:1px solid rgba(198,163,109,.2)}
+ #cinema-universe .teenz-story-grid{grid-template-columns:1fr}
+ #cinema-universe .teenz-story-image,#cinema-universe .teenz-story-image img{min-height:300px}
+ #cinema-universe .teenz-highlight-grid,#cinema-universe .teenz-credits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ #cinema-universe.teenz-feature-section{padding:70px 0}
+ #cinema-universe .teenz-container{width:calc(100% - 30px)}
+ #cinema-universe .teenz-hero{grid-template-columns:1fr;padding:24px 19px}
+ #cinema-universe .teenz-hero-art{max-width:390px;width:100%;margin:8px auto 0}
+ #cinema-universe .teenz-hero h3{font-size:clamp(4.4rem,23vw,7rem)}
+ #cinema-universe .teenz-quickfacts{margin-bottom:50px}
+ #cinema-universe .teenz-quickfacts>div{padding:15px 11px}
+ #cinema-universe .teenz-quickfacts strong{font-size:.7rem}
+ #cinema-universe .teenz-highlight-grid,#cinema-universe .teenz-credits-grid{grid-template-columns:1fr}
+ #cinema-universe .teenz-role-card{grid-template-columns:1fr;padding:20px}
+ #cinema-universe .teenz-role-portrait{width:min(100%,280px)}
+ #cinema-universe .teenz-block{margin:54px 0}
+ #cinema-universe .teenz-story-image,#cinema-universe .teenz-story-image img{min-height:240px}
+}
+@media(prefers-reduced-motion:reduce){
+ #cinema-universe .teenz-highlight-card,#cinema-universe .teenz-credits-grid article{transition:none}
+}
+
 </style>
 
 </body>
