@@ -5331,6 +5331,63 @@
   #siteLoader{animation:none!important}
 }
 
+
+/* EXTRA MOTION GRAPHICS: ORBITAL HALOS, SCANNING GRID AND FLOATING LIGHTS */
+#siteLoader{isolation:isolate;overflow:hidden}
+#siteLoader:before,#siteLoader:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+}
+#siteLoader:before{
+  inset:-35vmax;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 8deg,rgba(83,232,255,.075) 8.2deg 8.45deg,transparent 8.7deg 16deg),
+    radial-gradient(circle at center,transparent 0 24%,rgba(82,190,255,.12) 24.1% 24.25%,transparent 24.5% 39%,rgba(154,115,255,.1) 39.1% 39.25%,transparent 39.5% 54%);
+  -webkit-mask-image:radial-gradient(circle,black 0 42%,transparent 72%);
+  mask-image:radial-gradient(circle,black 0 42%,transparent 72%);
+  animation:loaderOrbitSpin 75s linear infinite;
+}
+#siteLoader:after{
+  opacity:.6;
+  background:
+    linear-gradient(115deg,transparent 35%,rgba(83,232,255,.08) 49%,transparent 53%),
+    repeating-linear-gradient(0deg,transparent 0 48px,rgba(104,178,255,.045) 49px 50px),
+    repeating-linear-gradient(90deg,transparent 0 48px,rgba(104,178,255,.045) 49px 50px);
+  -webkit-mask-image:radial-gradient(ellipse at center,black,transparent 78%);
+  mask-image:radial-gradient(ellipse at center,black,transparent 78%);
+  animation:loaderScanSweep 9s ease-in-out infinite alternate;
+}
+#siteLoader .loader-content{z-index:2}
+#siteLoader .loader-content:before{
+  content:"";position:absolute;z-index:-1;left:50%;top:50%;
+  width:min(68vw,660px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(92,220,255,.12);
+  box-shadow:0 0 55px rgba(64,155,255,.09),inset 0 0 55px rgba(112,99,255,.07);
+  transform:translate(-50%,-50%);
+  animation:loaderHaloPulse 5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes loaderOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes loaderScanSweep{
+  0%{transform:translate3d(-3%,2%,0);background-position:0 0,0 0,0 0}
+  100%{transform:translate3d(3%,-2%,0);background-position:100% 0,0 0,0 0}
+}
+@keyframes loaderHaloPulse{
+  0%,100%{opacity:.45;scale:.92}
+  50%{opacity:1;scale:1.06}
+}
+@media(max-width:600px){
+  #siteLoader:before{inset:-22vmax;opacity:.7}
+  #siteLoader:after{
+    background:
+      linear-gradient(115deg,transparent 35%,rgba(83,232,255,.07) 49%,transparent 53%),
+      repeating-linear-gradient(0deg,transparent 0 34px,rgba(104,178,255,.035) 35px 36px),
+      repeating-linear-gradient(90deg,transparent 0 34px,rgba(104,178,255,.035) 35px 36px);
+  }
+  #siteLoader .loader-content:before{width:min(92vw,440px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #siteLoader:before,#siteLoader:after,#siteLoader .loader-content:before{animation:none!important}
+}
 </style>
 </head>
 
