@@ -5388,6 +5388,67 @@
 @media(prefers-reduced-motion:reduce){
   #siteLoader:before,#siteLoader:after,#siteLoader .loader-content:before{animation:none!important}
 }
+
+/* RANGOLI LOADER — SEPARATE ORNAMENTAL LAYERS ROTATE INDEPENDENTLY */
+#siteLoader .loader-content{isolation:isolate}
+#siteLoader .loader-rangoli{
+  position:absolute;z-index:-1;left:50%;top:50%;
+  width:min(76vw,590px);aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none;
+  display:grid;place-items:center;opacity:.92;
+}
+#siteLoader .rangoli-layer{
+  position:absolute;display:block;border-radius:50%;
+  -webkit-mask:radial-gradient(circle,transparent 0 35%,#000 36% 72%,transparent 73%);
+  mask:radial-gradient(circle,transparent 0 35%,#000 36% 72%,transparent 73%);
+}
+#siteLoader .rangoli-outer{
+  inset:0;
+  background:
+    repeating-conic-gradient(from 0deg,rgba(84,234,255,.0) 0deg 3deg,rgba(84,234,255,.88) 3.2deg 3.9deg,rgba(164,119,255,.55) 4deg 4.5deg,transparent 4.7deg 7.5deg),
+    repeating-conic-gradient(from 3deg,transparent 0deg 11deg,rgba(255,209,133,.8) 11.2deg 12deg,transparent 12.3deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 57%,#000 58% 73%,transparent 74%);
+  mask:radial-gradient(circle,transparent 0 57%,#000 58% 73%,transparent 74%);
+  filter:drop-shadow(0 0 7px rgba(84,234,255,.22));
+  animation:rangoliSpinA 34s linear infinite;
+}
+#siteLoader .rangoli-middle{
+  width:78%;height:78%;
+  background:
+    repeating-conic-gradient(from 8deg,transparent 0deg 8deg,rgba(255,196,116,.9) 8.2deg 9deg,rgba(255,196,116,.12) 9.2deg 10deg,transparent 10.2deg 22.5deg),
+    repeating-conic-gradient(transparent 0deg 21deg,rgba(164,119,255,.8) 21.3deg 22deg,transparent 22.3deg 45deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 49%,#000 50% 70%,transparent 71%);
+  mask:radial-gradient(circle,transparent 0 49%,#000 50% 70%,transparent 71%);
+  filter:drop-shadow(0 0 8px rgba(255,196,116,.18));
+  animation:rangoliSpinB 23s linear infinite reverse;
+}
+#siteLoader .rangoli-inner{
+  width:56%;height:56%;
+  background:
+    repeating-conic-gradient(from 0deg,rgba(84,234,255,.95) 0deg 1deg,transparent 1.5deg 15deg),
+    repeating-conic-gradient(from 7.5deg,transparent 0deg 6deg,rgba(255,209,133,.9) 6.3deg 7deg,transparent 7.3deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 54% 70%,transparent 71%);
+  mask:radial-gradient(circle,transparent 0 53%,#000 54% 70%,transparent 71%);
+  animation:rangoliSpinC 15s linear infinite;
+}
+#siteLoader .rangoli-dots{
+  position:absolute;width:43%;height:43%;border-radius:50%;
+  background:repeating-conic-gradient(transparent 0deg 14deg,rgba(255,209,133,.95) 14.5deg 15.5deg,transparent 16deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 67%,#000 68% 74%,transparent 75%);
+  mask:radial-gradient(circle,transparent 0 67%,#000 68% 74%,transparent 75%);
+  animation:rangoliSpinB 19s linear infinite;
+}
+#siteLoader .loader-logo-frame{z-index:2}
+@keyframes rangoliSpinA{to{rotate:360deg}}
+@keyframes rangoliSpinB{to{rotate:360deg}}
+@keyframes rangoliSpinC{to{rotate:360deg}}
+@media(max-width:600px){
+  #siteLoader .loader-rangoli{width:min(94vw,430px);top:48%}
+}
+@media(prefers-reduced-motion:reduce){
+  #siteLoader .rangoli-layer,#siteLoader .rangoli-dots{animation:none!important}
+}
+
 </style>
 </head>
 
@@ -5395,6 +5456,7 @@
 
     <div id="siteLoader" role="status" aria-live="polite" aria-label="Loading D. John Bosco portfolio">
         <div class="loader-content">
+            <div class="loader-rangoli" aria-hidden="true"><span class="rangoli-layer rangoli-outer"></span><span class="rangoli-layer rangoli-middle"></span><span class="rangoli-layer rangoli-inner"></span><span class="rangoli-dots"></span></div>
             <div class="loader-mascot" aria-hidden="true">
                 <div class="mascot-speech">Hello! Welcome to John's official website.</div>
                 <div class="mascot-antenna"></div>
