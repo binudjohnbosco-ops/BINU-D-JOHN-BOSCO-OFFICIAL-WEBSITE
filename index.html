@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      (() => {
+        try {
+          if (sessionStorage.getItem('johnBoscoLoaderShown') === '1') {
+            document.documentElement.classList.add('loader-already-shown');
+          } else {
+            sessionStorage.setItem('johnBoscoLoaderShown', '1');
+          }
+        } catch (error) { /* Keep the loader available if storage is blocked. */ }
+      })();
+    </script>
     <meta name="theme-color" content="#080d18">
 
     <title>D. John Bosco | Personal Portfolio</title>
@@ -5184,6 +5195,7 @@
 
 
 /* SIMPLE LOADER — RESET ALL DECORATIVE BACKGROUND EFFECTS */
+html.loader-already-shown #siteLoader{display:none!important;}
 #siteLoader{
  position:fixed!important;inset:0!important;z-index:2147483647!important;
  display:grid!important;place-items:center!important;overflow:hidden!important;
@@ -7987,6 +7999,7 @@ body{--nav-glow:rgba(83,232,255,.22)}
 
     <script>
     (() => {
+      if (document.documentElement.classList.contains('loader-already-shown')) return;
       const loader = document.getElementById('siteLoader');
       if (!loader) return;
       const startedAt = Date.now();
