@@ -4837,6 +4837,176 @@
             }
         }
 
+
+        /* =====================================================
+           ORBITAL CINEMA — COMPLETE PORTFOLIO VISUAL REDESIGN
+           Responsive, motion-rich, accessible visual system
+        ====================================================== */
+        :root {
+            --bg:#05070d !important;
+            --bg-light:#0c1220 !important;
+            --card:rgba(13,21,36,.78) !important;
+            --cyan:#75f2ff !important;
+            --blue:#527bff !important;
+            --white:#f5f7ff !important;
+            --muted:#aab5ca !important;
+            --border:rgba(117,242,255,.2) !important;
+            --orbital-gold:#e9c77b;
+            --orbital-violet:#a78bfa;
+        }
+        html { scroll-behavior:smooth; scroll-padding-top:90px; }
+        body {
+            background:
+                radial-gradient(ellipse at 12% 8%,rgba(82,123,255,.14),transparent 34%),
+                radial-gradient(ellipse at 88% 32%,rgba(167,139,250,.10),transparent 32%),
+                radial-gradient(ellipse at 50% 92%,rgba(117,242,255,.07),transparent 36%),
+                #05070d !important;
+            letter-spacing:.01em;
+        }
+        body:before {
+            content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.16;
+            background-image:linear-gradient(rgba(117,242,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(117,242,255,.07) 1px,transparent 1px);
+            background-size:72px 72px;
+            mask-image:linear-gradient(to bottom,black,transparent 88%);
+        }
+        ::selection { background:rgba(117,242,255,.3); color:#fff; }
+        a,button { -webkit-tap-highlight-color:transparent; }
+        a:focus-visible,button:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+        .background-glow { filter:blur(90px); opacity:.48; animation:orbitalGlow 16s ease-in-out infinite alternate; }
+        .glow-one { background:#315bff !important; }
+        .glow-two { background:#7c3aed !important; animation-delay:-5s; }
+        .glow-three { background:#087f99 !important; animation-delay:-9s; }
+        #scrollProgress { height:3px !important; background:linear-gradient(90deg,var(--cyan),var(--orbital-violet),var(--orbital-gold)) !important; box-shadow:0 0 16px rgba(117,242,255,.7); }
+        nav,.navbar {
+            background:rgba(5,8,16,.76) !important;
+            border-bottom:1px solid rgba(117,242,255,.14) !important;
+            backdrop-filter:blur(22px) saturate(150%) !important;
+            box-shadow:0 12px 40px rgba(0,0,0,.22);
+        }
+        .navbar .nav-link { transition:color .25s ease,transform .25s ease; }
+        .navbar .nav-link:hover { color:var(--cyan) !important; transform:translateY(-2px); }
+        section { position:relative; isolation:isolate; }
+        section:not(.teenz-feature-section) { scroll-margin-top:85px; }
+        .section-heading h2,.section-title,h2 {
+            text-wrap:balance;
+        }
+        .section-heading h2 span,.section-title span {
+            background:linear-gradient(100deg,#fff 0%,var(--cyan) 48%,var(--orbital-violet) 78%,var(--orbital-gold) 100%);
+            -webkit-background-clip:text; background-clip:text; color:transparent;
+        }
+        .hero-section,.home-section,.main-hero {
+            position:relative; overflow:hidden;
+            background:
+                radial-gradient(ellipse at 78% 42%,rgba(82,123,255,.18),transparent 34%),
+                radial-gradient(ellipse at 18% 80%,rgba(117,242,255,.10),transparent 35%);
+        }
+        .hero-section:after,.home-section:after,.main-hero:after {
+            content:""; position:absolute; width:min(48vw,620px); aspect-ratio:1; right:-12%; top:8%;
+            border:1px solid rgba(117,242,255,.13); border-radius:50%;
+            box-shadow:0 0 0 28px rgba(117,242,255,.018),0 0 0 70px rgba(117,242,255,.014),inset 0 0 80px rgba(82,123,255,.08);
+            pointer-events:none; animation:orbitSpin 42s linear infinite;
+        }
+        .hero-section h1,.home-section h1,.main-hero h1 {
+            letter-spacing:-.055em; line-height:1.02;
+            text-shadow:0 12px 55px rgba(82,123,255,.18);
+        }
+        .hero-section .name-line,.home-section .name-line,.main-hero .name-line {
+            color:var(--cyan); filter:drop-shadow(0 0 22px rgba(117,242,255,.35));
+        }
+        .btn,.project-card,.service-card,.skill-card,.interest-card,.advanced-social-card,.stat-card {
+            transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease,background .35s ease !important;
+        }
+        .btn-primary,.primary-btn,.hero-btn {
+            border:1px solid rgba(117,242,255,.55) !important;
+            background:linear-gradient(115deg,#167b9a,#4269db 58%,#7452bd) !important;
+            color:#fff !important; box-shadow:0 10px 30px rgba(53,116,220,.24),inset 0 1px rgba(255,255,255,.2);
+        }
+        .btn-primary:hover,.primary-btn:hover,.hero-btn:hover {
+            transform:translateY(-4px); box-shadow:0 16px 42px rgba(53,116,220,.38),0 0 25px rgba(117,242,255,.18);
+        }
+        .project-card,.service-card,.skill-card,.interest-card,.advanced-social-card,.stat-card {
+            position:relative; overflow:hidden;
+            border:1px solid rgba(117,242,255,.16) !important;
+            background:linear-gradient(145deg,rgba(18,29,49,.88),rgba(8,13,25,.94)) !important;
+            box-shadow:0 18px 50px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);
+            backdrop-filter:blur(16px);
+        }
+        .project-card:before,.service-card:before,.skill-card:before,.interest-card:before {
+            content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+            background:linear-gradient(115deg,transparent 20%,rgba(117,242,255,.10) 48%,transparent 76%);
+            transform:translateX(-100%); transition:opacity .3s ease;
+        }
+        .project-card:hover,.service-card:hover,.skill-card:hover,.interest-card:hover,.advanced-social-card:hover,.stat-card:hover {
+            transform:translateY(-9px) !important; border-color:rgba(117,242,255,.62) !important;
+            box-shadow:0 28px 65px rgba(0,0,0,.34),0 0 32px rgba(82,123,255,.13) !important;
+        }
+        .project-card:hover:before,.service-card:hover:before,.skill-card:hover:before,.interest-card:hover:before { opacity:1; animation:cardSweep 1s ease; }
+        .project-visual,.project-image,.project-card img { overflow:hidden; }
+        .project-card img { transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s ease; }
+        .project-card:hover img { transform:scale(1.055); filter:saturate(1.15); }
+        .reveal { transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1); }
+        .reveal.show { animation:revealRise .85s both; }
+        .ending-symbol,.acting-icon,.project-icon { filter:drop-shadow(0 0 18px rgba(117,242,255,.25)); }
+        footer,.footer-section {
+            background:linear-gradient(180deg,rgba(8,13,25,.55),#03050a) !important;
+            border-top:1px solid rgba(117,242,255,.15);
+        }
+        /* TEENZ remains a special cinematic chapter in the portfolio */
+        .teenz-feature-section {
+            background:
+                radial-gradient(ellipse at 50% 0%,rgba(117,242,255,.12),transparent 38%),
+                radial-gradient(ellipse at 95% 65%,rgba(167,139,250,.10),transparent 32%),
+                #05070d !important;
+        }
+        .teenz-hero {
+            border:1px solid rgba(117,242,255,.34) !important;
+            box-shadow:0 35px 100px rgba(0,0,0,.5),0 0 55px rgba(82,123,255,.12) !important;
+        }
+        .teenz-highlight-card,.teenz-credits-grid article,.teenz-role-card {
+            border-color:rgba(117,242,255,.2) !important;
+            background:linear-gradient(145deg,rgba(20,32,55,.92),rgba(6,11,22,.97)) !important;
+        }
+        /* Responsive layout guardrails */
+        img,video,iframe { max-width:100%; }
+        .container { width:min(100% - 32px,1240px); }
+        @media(max-width:991px) {
+            .hero-section:after,.home-section:after,.main-hero:after { width:65vw; right:-25%; }
+            .project-card:hover,.service-card:hover,.skill-card:hover,.interest-card:hover { transform:translateY(-4px) !important; }
+        }
+        @media(max-width:767px) {
+            body { font-size:15px; }
+            section { overflow:clip; }
+            .container { width:min(100% - 28px,100%); }
+            .hero-section,.home-section,.main-hero { min-height:auto; padding-top:110px !important; padding-bottom:70px !important; }
+            .hero-section h1,.home-section h1,.main-hero h1 { font-size:clamp(2.45rem,11vw,4.5rem) !important; }
+            .section-heading h2,.section-title { font-size:clamp(2rem,8vw,3.2rem) !important; }
+            .project-card,.service-card,.skill-card,.interest-card,.advanced-social-card { border-radius:18px !important; }
+            .hero-buttons,.hero-actions,.teenz-hero-buttons { flex-wrap:wrap; gap:12px; }
+            .hero-buttons .btn,.hero-actions .btn { width:auto; max-width:100%; }
+            .teenz-hero { grid-template-columns:1fr !important; }
+            .teenz-hero-art { display:flex !important; }
+            .teenz-highlight-grid { grid-template-columns:1fr !important; }
+            .teenz-quickfacts { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+            .teenz-story-grid { grid-template-columns:1fr !important; }
+            .teenz-role-card { grid-template-columns:1fr !important; }
+            .teenz-poster-frame { width:min(100%,280px) !important; }
+        }
+        @media(max-width:420px) {
+            .container { width:calc(100% - 24px); }
+            .hero-section h1,.home-section h1,.main-hero h1 { font-size:clamp(2.25rem,12vw,3.3rem) !important; }
+            .teenz-quickfacts { grid-template-columns:1fr !important; }
+            .teenz-hero h3 { font-size:clamp(3.4rem,19vw,5rem) !important; }
+            .btn,.teenz-btn { max-width:100%; white-space:normal; }
+        }
+        @keyframes orbitalGlow { from { transform:translate3d(-2%,0,0) scale(.94); } to { transform:translate3d(3%,5%,0) scale(1.12); } }
+        @keyframes orbitSpin { to { transform:rotate(360deg); } }
+        @keyframes cardSweep { to { transform:translateX(100%); } }
+        @keyframes revealRise { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+        @media(prefers-reduced-motion:reduce) {
+            html { scroll-behavior:auto; }
+            *,*:before,*:after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+        }
+
 </style>
 </head>
 
