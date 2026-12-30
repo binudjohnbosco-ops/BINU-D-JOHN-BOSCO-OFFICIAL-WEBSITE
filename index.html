@@ -5274,6 +5274,16 @@
 @media(prefers-reduced-motion:reduce){#siteLoader .ben10-character{animation:none!important}}
 
 
+/* DC-inspired hero emblems in the loader background */
+#siteLoader .dc-symbol{position:absolute;z-index:0;display:grid;place-items:center;pointer-events:none;opacity:.16;filter:drop-shadow(0 0 11px currentColor);animation:dcFloat 5.8s ease-in-out infinite}
+#siteLoader .dc-bat{left:18%;top:38%;width:62px;height:35px;color:#f5d45e;font-size:36px;line-height:1;text-shadow:0 0 9px rgba(245,212,94,.5);animation-delay:-.7s}
+#siteLoader .dc-superman{right:17%;top:18%;width:58px;height:58px;color:#f5df76;background:#c52c3a;border:4px solid #f5df76;clip-path:polygon(50% 0,95% 18%,86% 68%,50% 100%,14% 68%,5% 18%);font:bold 38px Georgia,serif;text-shadow:1px 2px #71303a;animation-delay:-1.8s}
+#siteLoader .dc-wonder{left:32%;bottom:9%;width:55px;height:55px;border:4px solid #e7bd68;border-radius:50% 50% 42% 42%;color:#e7bd68;font:bold 34px Georgia,serif;background:radial-gradient(circle,rgba(190,38,50,.55),rgba(20,40,75,.55));animation-delay:-2.6s}
+#siteLoader .dc-flash{right:8%;bottom:20%;width:48px;height:62px;color:#ffe36a;font:bold 64px/1 Arial,sans-serif;text-shadow:0 0 13px rgba(255,227,106,.7);animation-delay:-3.4s}
+@keyframes dcFloat{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -11px;rotate:4deg}}
+@media(max-width:600px){#siteLoader .dc-symbol{opacity:.11;scale:.72}#siteLoader .dc-bat{left:10%;top:35%}#siteLoader .dc-superman{right:8%;top:14%}#siteLoader .dc-wonder{left:24%;bottom:4%}#siteLoader .dc-flash{right:1%;bottom:17%}}
+@media(prefers-reduced-motion:reduce){#siteLoader .dc-symbol{animation:none!important}}
+
 /* Avengers-inspired emblems in the loader background */
 #siteLoader .avenger-symbol{position:absolute;display:block;pointer-events:none;opacity:.16;filter:drop-shadow(0 0 10px currentColor);animation:avengerFloat 5.5s ease-in-out infinite}
 #siteLoader .avenger-shield{width:74px;height:74px;left:43%;top:7%;border-radius:50%;border:7px solid #e7edf5;background:radial-gradient(circle,#e7edf5 0 13%,#d93643 14% 31%,#e7edf5 32% 48%,#d93643 49% 67%,#e7edf5 68% 100%);color:#d93643}
@@ -5316,7 +5326,7 @@
 
     <div id="siteLoader" role="status" aria-live="polite" aria-label="Loading D. John Bosco portfolio">
         <div class="loader-content">
-            <div class="ben10-bg-aliens" aria-hidden="true"><span class="bg-alien bg-fourarms"></span><span class="bg-alien bg-heatblast"></span><span class="bg-alien bg-diamondhead"></span><span class="bg-alien bg-xlr8"></span><span class="avenger-symbol avenger-shield" aria-label="Captain America shield"></span><span class="avenger-symbol avenger-reactor" aria-label="Iron Man arc reactor"></span><span class="avenger-symbol avenger-hammer" aria-label="Thor hammer"></span><span class="avenger-symbol avenger-a" aria-label="Avengers emblem">A</span></div>
+            <div class="ben10-bg-aliens" aria-hidden="true"><span class="bg-alien bg-fourarms"></span><span class="bg-alien bg-heatblast"></span><span class="bg-alien bg-diamondhead"></span><span class="bg-alien bg-xlr8"></span><span class="avenger-symbol avenger-shield" aria-label="Captain America shield"></span><span class="avenger-symbol avenger-reactor" aria-label="Iron Man arc reactor"></span><span class="avenger-symbol avenger-hammer" aria-label="Thor hammer"></span><span class="avenger-symbol avenger-a" aria-label="Avengers emblem">A</span><span class="dc-symbol dc-bat" aria-label="Batman emblem">🦇</span><span class="dc-symbol dc-superman" aria-label="Superman emblem">S</span><span class="dc-symbol dc-wonder" aria-label="Wonder Woman emblem">W</span><span class="dc-symbol dc-flash" aria-label="Flash lightning emblem">ϟ</span></div>
             <div class="loader-mascot ben10-mascot" aria-hidden="true">
                 <div class="ben10-speech">HERO TIME!</div>
                 <div class="ben10-character">
