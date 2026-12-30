@@ -5241,6 +5241,38 @@
  #siteLoader .loader-message{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){#siteLoader .loader-track span{animation:none!important;width:100%}}
+
+/* CSS-ONLY BEN 10-INSPIRED LOADER MASCOT */
+#siteLoader .ben10-mascot{width:190px;height:220px;left:4px;top:50%;margin:0;transform:translateY(-50%);display:flex;align-items:flex-end;justify-content:center}
+#siteLoader .ben10-speech{position:absolute;top:0;left:0;padding:7px 10px;border:1px solid rgba(84,234,255,.55);border-radius:12px;background:#101b2d;color:#baff70;font-size:9px;font-weight:900;letter-spacing:.12em;white-space:nowrap;box-shadow:0 0 14px rgba(84,234,255,.12)}
+#siteLoader .ben10-character{position:relative;width:130px;height:178px;animation:ben10Idle 2.8s ease-in-out infinite;transform-origin:50% 100%}
+#siteLoader .ben10-head{position:absolute;z-index:4;left:43px;top:12px;width:48px;height:57px;border:2px solid #17191d;border-radius:42% 42% 45% 45%;background:#d99a70}
+#siteLoader .ben10-hair{position:absolute;z-index:5;left:39px;top:5px;width:56px;height:29px;border-radius:65% 55% 20% 18%;background:#17191d;transform:rotate(-5deg)}
+#siteLoader .ben10-hair:after{content:"";position:absolute;right:-2px;top:10px;width:17px;height:24px;background:#17191d;clip-path:polygon(0 0,100% 0,35% 100%)}
+#siteLoader .ben10-ear{position:absolute;left:-6px;top:22px;width:9px;height:15px;border-radius:50%;background:#d99a70;border:2px solid #17191d}
+#siteLoader .ben10-eye{position:absolute;top:27px;width:5px;height:6px;border-radius:50%;background:#17191d}
+#siteLoader .ben10-eye-left{left:12px}.ben10-eye-right{right:11px}
+#siteLoader .ben10-nose{position:absolute;left:22px;top:32px;width:5px;height:8px;border-right:1.5px solid #9e654e;transform:rotate(12deg)}
+#siteLoader .ben10-mouth{position:absolute;left:18px;top:43px;width:13px;height:5px;border-bottom:2px solid #713e35;border-radius:50%}
+#siteLoader .ben10-neck{position:absolute;z-index:3;left:57px;top:62px;width:20px;height:15px;background:#c9825e}
+#siteLoader .ben10-torso{position:absolute;z-index:3;left:31px;top:72px;width:70px;height:68px;border:3px solid #17191d;border-radius:15px 15px 10px 10px;background:linear-gradient(90deg,#f4f4e9 0 25%,#24272b 25% 75%,#f4f4e9 75%);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+#siteLoader .ben10-shirt-mark{position:absolute;left:24px;top:14px;width:22px;height:30px;border:3px solid #17191d;border-radius:5px;background:#8bdc35;transform:rotate(8deg)}
+#siteLoader .ben10-shirt-mark:after{content:"";position:absolute;inset:5px;border:2px solid #17191d;border-radius:50%}
+#siteLoader .ben10-arm{position:absolute;z-index:2;top:79px;width:23px;height:61px;border:3px solid #17191d;border-radius:12px;background:#d99a70}
+#siteLoader .ben10-arm-left{left:17px;transform:rotate(18deg)}
+#siteLoader .ben10-arm-right{right:12px;transform:rotate(-16deg)}
+#siteLoader .ben10-hand{position:absolute;bottom:-8px;left:1px;width:18px;height:17px;border-radius:45%;background:#d99a70;border:2px solid #17191d}
+#siteLoader .ben10-watch{position:absolute;z-index:4;left:-5px;top:34px;width:28px;height:17px;border:3px solid #17191d;border-radius:6px;background:#8bdf35;transform:rotate(-8deg);box-shadow:0 0 9px rgba(139,223,53,.7)}
+#siteLoader .ben10-watch i{position:absolute;inset:3px;border:2px solid #172313;border-radius:50%}
+#siteLoader .ben10-leg{position:absolute;z-index:2;top:130px;width:27px;height:38px;border:3px solid #17191d;border-radius:5px 5px 9px 9px;background:#24272b}
+#siteLoader .ben10-leg-left{left:39px;transform:rotate(3deg)}#siteLoader .ben10-leg-right{right:37px;transform:rotate(-3deg)}
+#siteLoader .ben10-shoe{position:absolute;z-index:3;top:161px;width:37px;height:14px;border:3px solid #17191d;border-radius:9px 12px 5px 5px;background:#f4f4e9}
+#siteLoader .ben10-shoe-left{left:27px}#siteLoader .ben10-shoe-right{right:26px}
+@keyframes ben10Idle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@media(max-width:600px){#siteLoader .ben10-mascot{left:-12px;width:140px;height:160px;transform:translateY(-50%) scale(.72);transform-origin:left center}#siteLoader .ben10-speech{font-size:7px;top:2px}}
+@media(max-width:360px){#siteLoader .ben10-mascot{left:-18px;transform:translateY(-50%) scale(.62)}}
+@media(prefers-reduced-motion:reduce){#siteLoader .ben10-character{animation:none!important}}
+
 </style>
 </head>
 
@@ -5248,24 +5280,26 @@
 
     <div id="siteLoader" role="status" aria-live="polite" aria-label="Loading D. John Bosco portfolio">
         <div class="loader-content">
-            <div class="loader-rangoli" aria-hidden="true"><span class="rangoli-petal petal-1"></span><span class="rangoli-petal petal-2"></span><span class="rangoli-petal petal-3"></span><span class="rangoli-petal petal-4"></span><span class="rangoli-petal petal-5"></span><span class="rangoli-petal petal-6"></span><span class="rangoli-petal petal-7"></span><span class="rangoli-petal petal-8"></span><span class="rangoli-petal petal-9"></span><span class="rangoli-petal petal-10"></span><span class="rangoli-petal petal-11"></span><span class="rangoli-petal petal-12"></span><span class="rangoli-center-flower"></span><span class="rangoli-dot-ring"></span></div>
-            <div class="loader-mascot" aria-hidden="true">
-                <div class="mascot-speech">Hello! Welcome to John's official website.</div>
-                <div class="mascot-antenna"></div>
-                <div class="mascot-head">
-                    <span class="mascot-ear mascot-ear-left"></span>
-                    <span class="mascot-ear mascot-ear-right"></span>
-                    <span class="mascot-eye mascot-eye-left"></span>
-                    <span class="mascot-eye mascot-eye-right"></span>
-                    <span class="mascot-smile"></span>
-                    <span class="mascot-cheek mascot-cheek-left"></span>
-                    <span class="mascot-cheek mascot-cheek-right"></span>
+            <div class="loader-mascot ben10-mascot" aria-hidden="true">
+                <div class="ben10-speech">HERO TIME!</div>
+                <div class="ben10-character">
+                    <div class="ben10-hair"></div>
+                    <div class="ben10-head">
+                        <span class="ben10-ear"></span>
+                        <span class="ben10-eye ben10-eye-left"></span>
+                        <span class="ben10-eye ben10-eye-right"></span>
+                        <span class="ben10-nose"></span>
+                        <span class="ben10-mouth"></span>
+                    </div>
+                    <div class="ben10-neck"></div>
+                    <div class="ben10-torso"><span class="ben10-shirt-mark"></span></div>
+                    <div class="ben10-arm ben10-arm-left"><span class="ben10-hand"></span></div>
+                    <div class="ben10-arm ben10-arm-right"><span class="ben10-watch"><i></i></span><span class="ben10-hand"></span></div>
+                    <div class="ben10-leg ben10-leg-left"></div>
+                    <div class="ben10-leg ben10-leg-right"></div>
+                    <div class="ben10-shoe ben10-shoe-left"></div>
+                    <div class="ben10-shoe ben10-shoe-right"></div>
                 </div>
-                <div class="mascot-body"><span class="mascot-core"></span></div>
-                <span class="mascot-arm mascot-arm-left"></span>
-                <span class="mascot-arm mascot-arm-right"></span>
-                <span class="mascot-foot mascot-foot-left"></span>
-                <span class="mascot-foot mascot-foot-right"></span>
             </div>
             <div class="loader-info">
                 <div class="loader-logo-frame">
