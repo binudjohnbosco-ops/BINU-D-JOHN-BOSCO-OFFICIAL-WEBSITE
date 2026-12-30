@@ -5181,10 +5181,66 @@
             .teenz-hero { border-color:rgba(84,234,255,.25); }
         }
  
+
+
+/* NEBULA INTRO LOADER — PORTFOLIO OPENING SCREEN */
+#siteLoader{
+  position:fixed;inset:0;z-index:100000;
+  display:grid;place-items:center;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(48,111,255,.19),transparent 38%),
+    radial-gradient(ellipse at 50% 65%,rgba(84,234,255,.09),transparent 48%),
+    #060b16;
+  opacity:1;visibility:visible;
+  transition:opacity .75s ease,visibility .75s ease;
+}
+#siteLoader:before,#siteLoader:after{
+  content:"";position:absolute;width:min(76vw,570px);aspect-ratio:1;
+  border:1px solid rgba(84,234,255,.16);border-radius:50%;
+  box-shadow:0 0 55px rgba(57,140,255,.08),inset 0 0 55px rgba(57,140,255,.05);
+  animation:loaderOrbit 12s linear infinite;
+}
+#siteLoader:after{width:min(60vw,430px);border-color:rgba(151,117,255,.2);animation-direction:reverse;animation-duration:9s}
+#siteLoader.loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{position:relative;z-index:2;width:min(88%,390px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.loader-logo-frame{
+  position:relative;width:112px;height:112px;padding:4px;border-radius:30px;
+  background:conic-gradient(from 0deg,#54eaff,#398cff,#9c72ff,#54eaff);
+  box-shadow:0 0 28px rgba(84,234,255,.25),0 0 75px rgba(57,140,255,.16);
+  animation:loaderPulse 2.2s ease-in-out infinite;
+}
+.loader-logo-frame:before{content:"";position:absolute;inset:-11px;border:1px solid rgba(84,234,255,.3);border-radius:36px;transform:rotate(45deg);animation:loaderOrbit 8s linear infinite}
+.loader-logo-frame img{display:block;width:100%;height:100%;object-fit:cover;border:3px solid #091321;border-radius:27px}
+.loader-name{margin:30px 0 7px;font-family:'Manrope',sans-serif;font-size:clamp(19px,4vw,25px);font-weight:800;letter-spacing:.2em;color:#f5f9ff}
+.loader-role{color:#7deaff;font-size:10px;font-weight:700;letter-spacing:.32em;text-transform:uppercase}
+.loader-message{margin-top:25px;color:#a5b3c7;font-size:13px;letter-spacing:.04em}
+.loader-track{width:min(240px,75%);height:3px;margin-top:24px;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.1)}
+.loader-track span{display:block;width:42%;height:100%;border-radius:10px;background:linear-gradient(90deg,#398cff,#54eaff,#a477ff);box-shadow:0 0 14px #54eaff;animation:loaderProgress 1.5s ease-in-out infinite}
+.loader-coordinate{margin-top:15px;color:rgba(165,179,199,.48);font-size:9px;letter-spacing:.2em}
+@keyframes loaderOrbit{to{transform:rotate(360deg)}}
+@keyframes loaderPulse{50%{transform:scale(1.045);box-shadow:0 0 38px rgba(84,234,255,.38),0 0 90px rgba(57,140,255,.2)}}
+@keyframes loaderProgress{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
+@media(max-width:480px){.loader-logo-frame{width:94px;height:94px;border-radius:25px}.loader-logo-frame img{border-radius:22px}.loader-message{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#siteLoader:before,#siteLoader:after,.loader-logo-frame,.loader-logo-frame:before,.loader-track span{animation:none!important}}
+
 </style>
 </head>
 
 <body>
+
+    <div id="siteLoader" role="status" aria-live="polite" aria-label="Loading D. John Bosco portfolio">
+        <div class="loader-content">
+            <div class="loader-logo-frame">
+                <img src="./photos/image.jpg" alt="D. John Bosco logo">
+            </div>
+            <div class="loader-name">D. JOHN BOSCO</div>
+            <div class="loader-role">Creative Developer</div>
+            <p class="loader-message">A creative universe is coming to life...</p>
+            <div class="loader-track" aria-hidden="true"><span></span></div>
+            <div class="loader-coordinate">DESIGN · CODE · CREATE</div>
+        </div>
+    </div>
+
 
     <div id="scrollProgress"></div>
 
@@ -7491,6 +7547,32 @@ body{--nav-glow:rgba(83,232,255,.22)}
 @media(prefers-reduced-motion:reduce){.navbar,.brand-mark,.brand-logo-wrap:after,.navbar .nav-link,.navbar .nav-link:before,.navbar .nav-link:after{transition:none!important}}
 
 </style>
+
+
+    <script>
+    (() => {
+      const loader = document.getElementById('siteLoader');
+      if (!loader) return;
+      let minimumTimePassed = false;
+      let pageReady = document.readyState === 'complete';
+      let dismissed = false;
+      const dismiss = () => {
+        if (dismissed || !minimumTimePassed || !pageReady) return;
+        dismissed = true;
+        loader.classList.add('loader-hidden');
+        window.setTimeout(() => loader.remove(), 900);
+      };
+      window.setTimeout(() => { minimumTimePassed = true; dismiss(); }, 1450);
+      if (!pageReady) {
+        window.addEventListener('load', () => { pageReady = true; dismiss(); }, { once:true });
+      }
+      window.setTimeout(() => {
+        pageReady = true;
+        minimumTimePassed = true;
+        dismiss();
+      }, 5000);
+    })();
+    </script>
 
 </body>
 
