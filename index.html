@@ -5185,8 +5185,8 @@
 
 /* NEBULA INTRO LOADER — PORTFOLIO OPENING SCREEN */
 #siteLoader{
-  position:fixed;inset:0;z-index:100000;
-  display:grid;place-items:center;overflow:hidden;
+  position:fixed !important;inset:0 !important;z-index:2147483647 !important;
+  display:grid !important;place-items:center !important;overflow:hidden !important;
   background:
     radial-gradient(ellipse at 50% 42%,rgba(48,111,255,.19),transparent 38%),
     radial-gradient(ellipse at 50% 65%,rgba(84,234,255,.09),transparent 48%),
@@ -5201,7 +5201,7 @@
   animation:loaderOrbit 12s linear infinite;
 }
 #siteLoader:after{width:min(60vw,430px);border-color:rgba(151,117,255,.2);animation-direction:reverse;animation-duration:9s}
-#siteLoader.loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#siteLoader.loader-hidden{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
 .loader-content{position:relative;z-index:2;width:min(88%,390px);text-align:center;display:flex;flex-direction:column;align-items:center}
 .loader-logo-frame{
   position:relative;width:112px;height:112px;padding:4px;border-radius:30px;
@@ -7553,19 +7553,17 @@ body{--nav-glow:rgba(83,232,255,.22)}
     (() => {
       const loader = document.getElementById('siteLoader');
       if (!loader) return;
-      let tenSecondsPassed = false;
+      const startedAt = Date.now();
       let pageReady = document.readyState === 'complete';
       let dismissed = false;
       const dismiss = () => {
-        if (dismissed || !tenSecondsPassed || !pageReady) return;
+        if (dismissed || !pageReady || Date.now() - startedAt < 10000) return;
         dismissed = true;
         loader.classList.add('loader-hidden');
-        window.setTimeout(() => loader.remove(), 900);
+        window.setTimeout(() => loader.remove(), 850);
       };
-      window.setTimeout(() => { tenSecondsPassed = true; dismiss(); }, 10000);
-      if (!pageReady) {
-        window.addEventListener('load', () => { pageReady = true; dismiss(); }, { once:true });
-      }
+      window.addEventListener('load', () => { pageReady = true; dismiss(); }, { once:true });
+      window.setTimeout(dismiss, 10000);
     })();
     </script>
 
