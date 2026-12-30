@@ -5253,7 +5253,7 @@
 @media(max-width:480px){.loader-logo-frame{width:94px;height:94px;border-radius:25px}.loader-logo-frame img{border-radius:22px}.loader-message{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#siteLoader:before,#siteLoader:after,.loader-logo-frame,.loader-logo-frame:before,.loader-track span{animation:none!important}}
 
-/* LOADER LAYOUT: WELCOME MESSAGE ABOVE THE MASCOT, MASCOT ON THE LEFT */
+/* LOADER LAYOUT: MASCOT ON THE LEFT, LOGO AND ALL WORDING CENTERED */
 #siteLoader{
   background-color:#060b16;
   background-image:
@@ -5266,33 +5266,42 @@
   animation:loaderNebulaDrift 18s linear infinite;
 }
 #siteLoader .loader-content{
-  width:min(92%,760px);
-  min-height:290px;
+  position:relative;
+  width:min(94%,900px);
+  min-height:330px;
+  display:flex;
   flex-direction:row;
   justify-content:center;
   align-items:center;
-  gap:clamp(28px,6vw,76px);
-  text-align:left;
+  text-align:center;
 }
 #siteLoader .loader-mascot{
-  flex:0 0 190px;
+  position:absolute;
+  left:0;
+  top:50%;
+  width:190px;
+  height:200px;
   margin:30px 0 0;
+  transform:translateY(-50%);
 }
 #siteLoader .mascot-speech{
   top:-48px;
   left:50%;
   max-width:230px;
   width:max-content;
+  transform:translateX(-50%);
 }
 #siteLoader .loader-info{
+  width:100%;
   min-width:0;
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
+  align-items:center;
+  text-align:center;
 }
 #siteLoader .loader-name{margin:20px 0 7px}
 #siteLoader .loader-message{margin-top:20px}
-#siteLoader .loader-track{width:min(280px,100%)}
+#siteLoader .loader-track{width:min(280px,80vw)}
 #siteLoader .loader-coordinate{margin-top:15px}
 @keyframes loaderNebulaDrift{
   0%{background-position:0 0,0 0,0 0,center,center}
@@ -5300,20 +5309,23 @@
   100%{background-position:190px 190px,-260px 260px,230px -230px,center,center}
 }
 @media(max-width:600px){
-  #siteLoader .loader-content{width:min(94%,430px);gap:12px;min-height:250px}
-  #siteLoader .loader-mascot{flex-basis:140px;width:140px;height:150px;transform:scale(.78);transform-origin:center;margin:22px -12px 0}
-  #siteLoader .mascot-speech{top:-42px;max-width:190px;font-size:9px;padding:7px 9px}
+  #siteLoader .loader-content{width:96%;min-height:280px}
+  #siteLoader .loader-mascot{left:-12px;width:140px;height:150px;top:50%;transform:translateY(-50%) scale(.72);transform-origin:left center}
+  #siteLoader .mascot-speech{top:-42px;left:58%;max-width:180px;font-size:9px;padding:7px 9px}
+  #siteLoader .loader-info{padding-left:88px}
   #siteLoader .loader-logo-frame{width:78px;height:78px;border-radius:22px}
   #siteLoader .loader-logo-frame img{border-radius:19px}
   #siteLoader .loader-name{font-size:clamp(14px,4vw,20px);letter-spacing:.1em;margin-top:14px}
   #siteLoader .loader-role{font-size:8px;letter-spacing:.18em}
   #siteLoader .loader-message{font-size:10px;line-height:1.5;margin-top:13px}
-  #siteLoader .loader-track{margin-top:15px}
+  #siteLoader .loader-track{margin-top:15px;width:min(230px,100%)}
   #siteLoader .loader-coordinate{font-size:7px;letter-spacing:.12em}
 }
 @media(max-width:360px){
-  #siteLoader .loader-content{gap:4px}
-  #siteLoader .loader-mascot{flex-basis:122px;transform:scale(.68);margin-left:-16px;margin-right:-18px}
+  #siteLoader .loader-mascot{left:-18px;transform:translateY(-50%) scale(.62)}
+  #siteLoader .loader-info{padding-left:76px}
+  #siteLoader .loader-name{font-size:13px}
+  #siteLoader .loader-message{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
   #siteLoader{animation:none!important}
