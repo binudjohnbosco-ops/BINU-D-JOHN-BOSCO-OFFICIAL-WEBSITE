@@ -5219,7 +5219,7 @@
 #siteLoader .loader-role{color:#7deaff;font-size:10px;font-weight:700;letter-spacing:.32em;text-transform:uppercase}
 #siteLoader .loader-message{margin-top:20px;color:#a5b3c7;font-size:13px;letter-spacing:.04em}
 #siteLoader .loader-track{width:min(280px,80vw);height:3px;margin-top:24px;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.1)}
-#siteLoader .loader-track span{display:block;width:0;height:100%;border-radius:10px;background:#54eaff;box-shadow:none;animation:loaderFill 10s linear forwards}
+#siteLoader .loader-track span{display:block;width:0;height:100%;border-radius:10px;background:#54eaff;box-shadow:none;animation:loaderFill 5s linear forwards}
 #siteLoader .loader-coordinate{margin-top:15px;color:rgba(165,179,199,.48);font-size:9px;letter-spacing:.2em}
 @keyframes loaderFill{from{width:0}to{width:100%}}
 @media(max-width:600px){
@@ -7879,13 +7879,13 @@ body{--nav-glow:rgba(83,232,255,.22)}
       let pageReady = document.readyState === 'complete';
       let dismissed = false;
       const dismiss = () => {
-        if (dismissed || !pageReady || Date.now() - startedAt < 10000) return;
+        if (dismissed || !pageReady || Date.now() - startedAt < 5000) return;
         dismissed = true;
         loader.classList.add('loader-hidden');
         window.setTimeout(() => loader.remove(), 850);
       };
       window.addEventListener('load', () => { pageReady = true; dismiss(); }, { once:true });
-      window.setTimeout(dismiss, 10000);
+      window.setTimeout(dismiss, 5000);
     })();
     </script>
 
