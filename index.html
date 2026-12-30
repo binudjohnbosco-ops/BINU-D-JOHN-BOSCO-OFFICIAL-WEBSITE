@@ -5242,6 +5242,33 @@
 }
 @media(prefers-reduced-motion:reduce){#siteLoader .loader-track span{animation:none!important;width:100%}}
 
+
+/* Four Arms guest character waving hello on the loader right side */
+#siteLoader .fourarms-guest{position:absolute;right:0;top:50%;width:160px;height:220px;transform:translateY(-50%);z-index:3;pointer-events:none}
+#siteLoader .fourarms-speech{position:absolute;right:2px;top:0;padding:7px 13px;border:2px solid #baff70;border-radius:15px 15px 3px 15px;background:#101b2d;color:#baff70;font:900 12px/1 Arial,sans-serif;letter-spacing:2px;box-shadow:0 0 15px rgba(139,223,53,.25);animation:faHelloPulse 1.8s ease-in-out infinite}
+#siteLoader .fourarms-body{position:absolute;left:17px;bottom:0;width:130px;height:184px;animation:faIdle 2.7s ease-in-out infinite;transform-origin:50% 100%}
+#siteLoader .fourarms-head{position:absolute;z-index:5;left:43px;top:8px;width:49px;height:48px;border:3px solid #182019;border-radius:42% 42% 35% 35%;background:#c94b42}
+#siteLoader .fourarms-head:before,#siteLoader .fourarms-head:after{content:"";position:absolute;top:-13px;width:14px;height:20px;background:#c94b42;border:3px solid #182019;border-radius:70% 70% 10% 10%}
+#siteLoader .fourarms-head:before{left:1px;transform:rotate(-22deg)}#siteLoader .fourarms-head:after{right:1px;transform:rotate(22deg)}
+#siteLoader .fourarms-head i,#siteLoader .fourarms-head b{position:absolute;top:21px;width:7px;height:9px;border-radius:50%;background:#fff}
+#siteLoader .fourarms-head i{left:10px}#siteLoader .fourarms-head b{right:10px}
+#siteLoader .fourarms-head i:after,#siteLoader .fourarms-head b:after{content:"";display:block;width:3px;height:6px;margin:2px auto;background:#172019;border-radius:50%}
+#siteLoader .fourarms-neck{position:absolute;left:58px;top:51px;width:20px;height:15px;background:#c94b42;border:2px solid #182019}
+#siteLoader .fourarms-torso{position:absolute;z-index:3;left:34px;top:61px;width:68px;height:72px;border:3px solid #182019;border-radius:17px 17px 10px 10px;background:linear-gradient(90deg,#b83735 0 25%,#2c8b43 25% 75%,#b83735 75%)}
+#siteLoader .fourarms-torso i{position:absolute;left:23px;top:14px;width:17px;height:30px;border:3px solid #baff70;border-radius:5px;transform:rotate(10deg)}
+#siteLoader .fourarms-arm{position:absolute;z-index:2;width:22px;height:59px;border:3px solid #182019;border-radius:14px;background:#c94b42;transform-origin:50% 10%}
+#siteLoader .fourarms-arm i{position:absolute;bottom:-11px;left:-5px;width:28px;height:22px;border:3px solid #182019;border-radius:45%;background:#c94b42}
+#siteLoader .fa-arm-one{left:18px;top:67px;transform:rotate(25deg)}#siteLoader .fa-arm-two{right:17px;top:66px;transform:rotate(-24deg)}
+#siteLoader .fa-arm-three{left:28px;top:83px;transform:rotate(48deg) scale(.88)}#siteLoader .fa-arm-four{right:27px;top:81px;transform:rotate(-62deg) scale(.9);animation:faWave .85s ease-in-out infinite alternate}
+#siteLoader .fourarms-leg{position:absolute;z-index:1;top:128px;width:27px;height:48px;border:3px solid #182019;border-radius:7px 7px 10px 10px;background:#b83b37}
+#siteLoader .fa-leg-one{left:38px;transform:rotate(3deg)}#siteLoader .fa-leg-two{right:37px;transform:rotate(-3deg)}
+@keyframes faWave{from{transform:rotate(-62deg) scale(.9)}to{transform:rotate(-105deg) scale(.9)}}
+@keyframes faIdle{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes faHelloPulse{0%,100%{box-shadow:0 0 8px rgba(139,223,53,.2)}50%{box-shadow:0 0 19px rgba(139,223,53,.55)}}
+@media(max-width:700px){#siteLoader .fourarms-guest{right:-30px;transform:translateY(-50%) scale(.62);transform-origin:right center;opacity:.9}#siteLoader .loader-info{padding-right:50px}}
+@media(max-width:400px){#siteLoader .fourarms-guest{right:-40px;transform:translateY(-50%) scale(.48);opacity:.78}#siteLoader .loader-info{padding-right:38px}}
+@media(prefers-reduced-motion:reduce){#siteLoader .fourarms-body,#siteLoader .fa-arm-four,#siteLoader .fourarms-speech{animation:none!important}}
+
 /* CSS-ONLY BEN 10-INSPIRED LOADER MASCOT */
 #siteLoader .ben10-mascot{width:190px;height:220px;left:4px;top:50%;margin:0;transform:translateY(-50%);display:flex;align-items:flex-end;justify-content:center}
 #siteLoader .ben10-speech{position:absolute;top:0;left:0;padding:7px 10px;border:1px solid rgba(84,234,255,.55);border-radius:12px;background:#101b2d;color:#baff70;font-size:9px;font-weight:900;letter-spacing:.12em;white-space:nowrap;box-shadow:0 0 14px rgba(84,234,255,.12)}
@@ -5357,6 +5384,20 @@
                     <div class="ben10-leg ben10-leg-right"></div>
                     <div class="ben10-shoe ben10-shoe-left"></div>
                     <div class="ben10-shoe ben10-shoe-right"></div>
+                </div>
+            </div>
+            <div class="fourarms-guest" aria-hidden="true">
+                <div class="fourarms-speech">HELLO!</div>
+                <div class="fourarms-body">
+                    <div class="fourarms-head"><i></i><b></b></div>
+                    <div class="fourarms-neck"></div>
+                    <div class="fourarms-torso"><i></i></div>
+                    <div class="fourarms-arm fa-arm-one"><i></i></div>
+                    <div class="fourarms-arm fa-arm-two"><i></i></div>
+                    <div class="fourarms-arm fa-arm-three"><i></i></div>
+                    <div class="fourarms-arm fa-arm-four"><i></i></div>
+                    <div class="fourarms-leg fa-leg-one"></div>
+                    <div class="fourarms-leg fa-leg-two"></div>
                 </div>
             </div>
             <div class="loader-info">
