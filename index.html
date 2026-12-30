@@ -5253,6 +5253,72 @@
 @media(max-width:480px){.loader-logo-frame{width:94px;height:94px;border-radius:25px}.loader-logo-frame img{border-radius:22px}.loader-message{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#siteLoader:before,#siteLoader:after,.loader-logo-frame,.loader-logo-frame:before,.loader-track span{animation:none!important}}
 
+/* LOADER LAYOUT: WELCOME MESSAGE ABOVE THE MASCOT, MASCOT ON THE LEFT */
+#siteLoader{
+  background-color:#060b16;
+  background-image:
+    radial-gradient(circle at 12% 18%,rgba(84,234,255,.17) 0 1px,transparent 2px),
+    radial-gradient(circle at 78% 24%,rgba(164,119,255,.2) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 35% 82%,rgba(84,234,255,.16) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 50% 42%,rgba(48,111,255,.2),transparent 42%),
+    radial-gradient(ellipse at 50% 65%,rgba(84,234,255,.1),transparent 55%);
+  background-size:190px 190px,260px 260px,230px 230px,100% 100%,100% 100%;
+  animation:loaderNebulaDrift 18s linear infinite;
+}
+#siteLoader .loader-content{
+  width:min(92%,760px);
+  min-height:290px;
+  flex-direction:row;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(28px,6vw,76px);
+  text-align:left;
+}
+#siteLoader .loader-mascot{
+  flex:0 0 190px;
+  margin:30px 0 0;
+}
+#siteLoader .mascot-speech{
+  top:-48px;
+  left:50%;
+  max-width:230px;
+  width:max-content;
+}
+#siteLoader .loader-info{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+#siteLoader .loader-name{margin:20px 0 7px}
+#siteLoader .loader-message{margin-top:20px}
+#siteLoader .loader-track{width:min(280px,100%)}
+#siteLoader .loader-coordinate{margin-top:15px}
+@keyframes loaderNebulaDrift{
+  0%{background-position:0 0,0 0,0 0,center,center}
+  50%{background-position:95px 70px,-130px 95px,115px -80px,center,center}
+  100%{background-position:190px 190px,-260px 260px,230px -230px,center,center}
+}
+@media(max-width:600px){
+  #siteLoader .loader-content{width:min(94%,430px);gap:12px;min-height:250px}
+  #siteLoader .loader-mascot{flex-basis:140px;width:140px;height:150px;transform:scale(.78);transform-origin:center;margin:22px -12px 0}
+  #siteLoader .mascot-speech{top:-42px;max-width:190px;font-size:9px;padding:7px 9px}
+  #siteLoader .loader-logo-frame{width:78px;height:78px;border-radius:22px}
+  #siteLoader .loader-logo-frame img{border-radius:19px}
+  #siteLoader .loader-name{font-size:clamp(14px,4vw,20px);letter-spacing:.1em;margin-top:14px}
+  #siteLoader .loader-role{font-size:8px;letter-spacing:.18em}
+  #siteLoader .loader-message{font-size:10px;line-height:1.5;margin-top:13px}
+  #siteLoader .loader-track{margin-top:15px}
+  #siteLoader .loader-coordinate{font-size:7px;letter-spacing:.12em}
+}
+@media(max-width:360px){
+  #siteLoader .loader-content{gap:4px}
+  #siteLoader .loader-mascot{flex-basis:122px;transform:scale(.68);margin-left:-16px;margin-right:-18px}
+}
+@media(prefers-reduced-motion:reduce){
+  #siteLoader{animation:none!important}
+}
+
 </style>
 </head>
 
@@ -5278,14 +5344,16 @@
                 <span class="mascot-foot mascot-foot-left"></span>
                 <span class="mascot-foot mascot-foot-right"></span>
             </div>
-            <div class="loader-logo-frame">
-                <img src="./photos/image.jpg" alt="D. John Bosco logo">
+            <div class="loader-info">
+                <div class="loader-logo-frame">
+                    <img src="./photos/image.jpg" alt="D. John Bosco logo">
+                </div>
+                <div class="loader-name">D. JOHN BOSCO</div>
+                <div class="loader-role">Creative Developer</div>
+                <p class="loader-message">A creative universe is coming to life...</p>
+                <div class="loader-track" aria-hidden="true"><span></span></div>
+                <div class="loader-coordinate">DESIGN · CODE · CREATE</div>
             </div>
-            <div class="loader-name">D. JOHN BOSCO</div>
-            <div class="loader-role">Creative Developer</div>
-            <p class="loader-message">A creative universe is coming to life...</p>
-            <div class="loader-track" aria-hidden="true"><span></span></div>
-            <div class="loader-coordinate">DESIGN · CODE · CREATE</div>
         </div>
     </div>
 
