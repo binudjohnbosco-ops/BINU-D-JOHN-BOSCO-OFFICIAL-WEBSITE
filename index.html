@@ -7999,6 +7999,11 @@ body{--nav-glow:rgba(83,232,255,.22)}
 #siteLoader .dev-loader-bottom #loaderPercentLabel{color:#78efff;font-weight:800;font-size:10px;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(84,234,255,.4)}
 @media(max-width:600px){#siteLoader .dev-loader-percent{font-size:38px;margin-top:10px}}
 
+
+/* PREVENT THE PAGE FLASH BEFORE THE LOADER APPEARS */
+html:not(.loader-already-shown) body{visibility:hidden!important}
+html:not(.loader-already-shown) body>#siteLoader{visibility:visible!important}
+
 </style>
 
 
@@ -8027,6 +8032,7 @@ body{--nav-glow:rgba(83,232,255,.22)}
       const dismiss = () => {
         if (dismissed || !pageReady || Date.now() - startedAt < 5000) return;
         dismissed = true;
+        document.body.style.visibility = 'visible';
         loader.classList.add('loader-hidden');
         window.setTimeout(() => loader.remove(), 850);
       };
