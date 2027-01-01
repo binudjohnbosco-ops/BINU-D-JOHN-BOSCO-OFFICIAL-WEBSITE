@@ -6411,6 +6411,120 @@ html.loader-already-shown #siteLoader { z-index: 99999 !important; }
             text-decoration-thickness: 1px;
             text-underline-offset: 4px;
         }
+
+        /* FOOTER CREATOR PROFILE CARD */
+        .footer-about-card {
+            width: min(920px, 100%);
+            margin: 0 auto 28px;
+            padding: 26px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            text-align: left;
+            background: linear-gradient(135deg, rgba(17,29,48,.96), rgba(8,18,32,.94));
+            border: 1px solid rgba(84,234,255,.28);
+            border-radius: 20px;
+            box-shadow: 0 14px 45px rgba(0,0,0,.24), inset 0 0 28px rgba(84,234,255,.035);
+            position: relative;
+            overflow: hidden;
+        }
+        .footer-about-card::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -90px;
+            top: -130px;
+            border-radius: 50%;
+            background: rgba(84,234,255,.12);
+            filter: blur(45px);
+            pointer-events: none;
+        }
+        .footer-about-photo {
+            width: 132px;
+            height: 132px;
+            flex: 0 0 132px;
+            padding: 4px;
+            border-radius: 50%;
+            background: conic-gradient(var(--cyan), var(--blue), transparent, var(--cyan));
+            box-shadow: 0 0 28px rgba(84,234,255,.18);
+        }
+        .footer-about-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #0b1524;
+        }
+        .footer-about-content { position: relative; z-index: 1; }
+        .footer-about-kicker {
+            color: var(--cyan);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2.4px;
+        }
+        .footer-about-content h3 {
+            margin: 5px 0 2px;
+            color: #fff;
+            font: 800 25px 'Manrope', sans-serif;
+        }
+        .footer-about-content h4 {
+            margin: 0 0 12px;
+            color: var(--cyan);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .footer-about-content h4 span { color: #71849b; padding: 0 4px; }
+        .footer-about-content p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0 0 13px;
+        }
+        .footer-about-content p strong { color: #eafaff; }
+        .footer-about-tags, .footer-about-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .footer-about-tags span {
+            padding: 5px 10px;
+            border-radius: 20px;
+            color: #bfefff;
+            background: rgba(84,234,255,.07);
+            border: 1px solid rgba(84,234,255,.17);
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .footer-about-links { margin-top: 14px; gap: 10px; }
+        .footer-about-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border: 1px solid rgba(84,234,255,.22);
+            border-radius: 8px;
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+        .footer-about-links a:hover {
+            color: #071321;
+            background: var(--cyan);
+            transform: translateY(-3px);
+        }
+        @media (max-width: 575.98px) {
+            .footer-about-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 22px 17px;
+                gap: 17px;
+            }
+            .footer-about-photo { width: 112px; height: 112px; flex-basis: 112px; }
+            .footer-about-tags, .footer-about-links { justify-content: center; }
+            .footer-about-content h3 { font-size: 22px; }
+        }
 </style>
 </head>
 
@@ -7833,6 +7947,32 @@ html.loader-already-shown #siteLoader { z-index: 99999 !important; }
     <!-- FOOTER -->
 
     <footer>
+
+        <div class="footer-about-card">
+            <div class="footer-about-photo">
+                <img src="./photos/image.jpg" alt="D. John Bosco">
+            </div>
+            <div class="footer-about-content">
+                <span class="footer-about-kicker">A LITTLE ABOUT THE CREATOR</span>
+                <h3>D. John Bosco</h3>
+                <h4>HTML Developer <span>•</span> Creative Mind</h4>
+                <p>
+                    I enjoy building <strong>modern websites</strong>, exploring
+                    <strong>creative technology</strong> and bringing ideas to life
+                    through design, code and storytelling. I am always learning,
+                    experimenting and working to make every digital experience better.
+                </p>
+                <div class="footer-about-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                    <span>Bootstrap</span><span>Creative Projects</span>
+                </div>
+                <div class="footer-about-links">
+                    <a href="https://www.instagram.com/d_john_bosco/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i> Instagram</a>
+                    <a href="https://github.com/binudjohnbosco-ops" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+
         <p>
             Designed & Developed by
             <strong>D. John Bosco</strong>
