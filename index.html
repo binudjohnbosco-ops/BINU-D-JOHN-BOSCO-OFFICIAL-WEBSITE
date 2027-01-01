@@ -6293,6 +6293,43 @@ html.loader-already-shown #siteLoader {
 }
 </style>
 
+
+<style id="portfolio-emergency-render-fix">
+/* Ensure all portfolio content is painted after the intro loader is dismissed. */
+html.loader-already-shown,
+html.loader-already-shown body {
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  background:#080d18!important;
+}
+html.loader-already-shown body {
+  visibility:visible!important;
+  opacity:1!important;
+  filter:none!important;
+}
+html.loader-already-shown body *:not(#siteLoader):not(#siteLoader *) {
+  visibility:visible!important;
+}
+html.loader-already-shown body > :not(#siteLoader) {
+  display:revert!important;
+  visibility:visible!important;
+  opacity:1!important;
+  filter:none!important;
+}
+html.loader-already-shown .reveal,
+html.loader-already-shown .reveal.show,
+html.loader-already-shown [class*="reveal"] {
+  visibility:visible!important;
+  opacity:1!important;
+  transform:none!important;
+}
+html.loader-already-shown #siteLoader {display:none!important}
+</style>
+
 </head>
 
 <body>
