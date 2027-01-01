@@ -6243,6 +6243,56 @@ html.loader-already-shown body > :not(#siteLoader){
 }
 
 </style>
+
+<style id="final-loader-visibility-fix">
+/* Final visibility safety net: the loader must cover the page, never hide both. */
+html:not(.loader-already-shown),
+html:not(.loader-already-shown) body {
+  min-height:100%!important;
+  background:#050914!important;
+  overflow:hidden!important;
+}
+html:not(.loader-already-shown) body {
+  visibility:visible!important;
+}
+html:not(.loader-already-shown) body > :not(#siteLoader) {
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html:not(.loader-already-shown) body > #siteLoader {
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483647!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html.loader-already-shown body {
+  visibility:visible!important;
+  overflow-x:hidden!important;
+}
+html.loader-already-shown body > :not(#siteLoader) {
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  pointer-events:auto!important;
+}
+html.loader-already-shown #siteLoader {
+  display:none!important;
+}
+</style>
+
 </head>
 
 <body>
