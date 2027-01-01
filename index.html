@@ -6177,6 +6177,38 @@ html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
 @media(prefers-reduced-motion:reduce){#siteLoader .lang-chip,#siteLoader .dev-code-emblem,#siteLoader .dev-loader-panel{animation:none!important}}
 
 </style>
+<style id="loader-center-fix">
+
+/* CENTER THE MAIN LOADING CARD EXACTLY IN THE VIEWPORT */
+#siteLoader{
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+}
+#siteLoader .dev-loader-center{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  max-height:calc(100dvh - 32px)!important;
+  overflow-y:auto!important;
+}
+@media(max-width:700px){
+  #siteLoader .dev-loader-center{
+    left:50%!important;
+    top:50%!important;
+    width:min(92vw,480px)!important;
+    transform:translate(-50%,-50%)!important;
+  }
+}
+
+</style>
 </head>
 
 <body>
