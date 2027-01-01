@@ -6044,9 +6044,9 @@ html:not(.loader-already-shown) body {
 html:not(.loader-already-shown) body {
   visibility:hidden!important;
 }
+/* Keep the page in the document; hide it only until the loader finishes. */
 html:not(.loader-already-shown) body > :not(#siteLoader) {
   visibility:hidden!important;
-  display:none!important;
 }
 html:not(.loader-already-shown) body > #siteLoader {
   position:fixed!important;
