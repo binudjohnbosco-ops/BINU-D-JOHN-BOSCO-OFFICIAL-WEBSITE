@@ -6209,6 +6209,10 @@ html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
 }
 
 </style>
+<noscript><style>
+  html body{visibility:visible!important}
+  #siteLoader{display:none!important}
+</style></noscript>
 </head>
 
 <body>
@@ -8211,7 +8215,6 @@ html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
       const progressFill = loader.querySelector('#loaderProgressFill');
       const progressNumber = loader.querySelector('#loaderPercent');
       const progressLabel = loader.querySelector('#loaderPercentLabel');
-      let pageReady = document.readyState === 'complete';
       let dismissed = false;
       let animationFrameId = 0;
 
@@ -8234,7 +8237,7 @@ html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
       };
 
       const dismiss = () => {
-        if (dismissed || !pageReady || Date.now() - startedAt < 5000) return;
+        if (dismissed || Date.now() - startedAt < 5000) return;
         dismissed = true;
         if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
         if (progressNumber) progressNumber.textContent = '100';
@@ -8246,10 +8249,7 @@ html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
       };
 
       window.requestAnimationFrame(updateProgress);
-      window.addEventListener('load', () => {
-        pageReady = true;
-        dismiss();
-      }, { once: true });
+      // Do not wait for every external image/font to finish: the page must always be released.
       window.setTimeout(dismiss, 5000);
     })();
     </script>
