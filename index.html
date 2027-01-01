@@ -8188,34 +8188,68 @@ html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
 
     <script>
     (() => {
-      if (document.documentElement.classList.contains('loader-already-shown')) return;
+      const root = document.documentElement;
       const loader = document.getElementById('siteLoader');
-      if (!loader) return;
+
+      // Fail safe: never leave the portfolio hidden if the loader is missing.
+      if (!loader) {
+        root.classList.add('loader-already-shown');
+        if (document.body) document.body.style.visibility = 'visible';
+        return;
+      }
+
+      // A loader already shown in this tab/session should not block the site.
+      if (root.classList.contains('loader-already-shown')) {
+        if (document.body) document.body.style.visibility = 'visible';
+        loader.remove();
+        return;
+      }
+
       const startedAt = Date.now();
       const progressStartedAt = performance.now();
       const progressBar = loader.querySelector('.loader-track');
       const progressFill = loader.querySelector('#loaderProgressFill');
       const progressNumber = loader.querySelector('#loaderPercent');
       const progressLabel = loader.querySelector('#loaderPercentLabel');
+      let pageReady = document.readyState === 'complete';
+      let dismissed = false;
+      let animationFrameId = 0;
+
       const updateProgress = (now) => {
         const percent = Math.min(100, Math.floor(((now - progressStartedAt) / 5000) * 100));
         if (progressNumber) progressNumber.textContent = String(percent);
         if (progressLabel) progressLabel.textContent = percent + '%';
         if (progressFill) progressFill.style.width = percent + '%';
         if (progressBar) progressBar.setAttribute('aria-valuenow', String(percent));
-        if (percent < 100) window.requestAnimationFrame(updateProgress);
+        if (percent < 100 && !dismissed) {
+          animationFrameId = window.requestAnimationFrame(updateProgress);
+        }
       };
-      window.requestAnimationFrame(updateProgress);
-      let pageReady = document.readyState === 'complete';
-      let dismissed = false;
+
+      const revealPortfolio = () => {
+        // Release the CSS gate only after the loader fade-out has completed.
+        root.classList.add('loader-already-shown');
+        if (document.body) document.body.style.visibility = 'visible';
+        loader.remove();
+      };
+
       const dismiss = () => {
         if (dismissed || !pageReady || Date.now() - startedAt < 5000) return;
         dismissed = true;
-        document.body.style.visibility = 'visible';
+        if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
+        if (progressNumber) progressNumber.textContent = '100';
+        if (progressLabel) progressLabel.textContent = '100%';
+        if (progressFill) progressFill.style.width = '100%';
+        if (progressBar) progressBar.setAttribute('aria-valuenow', '100');
         loader.classList.add('loader-hidden');
-        window.setTimeout(() => loader.remove(), 850);
+        window.setTimeout(revealPortfolio, 850);
       };
-      window.addEventListener('load', () => { pageReady = true; dismiss(); }, { once:true });
+
+      window.requestAnimationFrame(updateProgress);
+      window.addEventListener('load', () => {
+        pageReady = true;
+        dismiss();
+      }, { once: true });
       window.setTimeout(dismiss, 5000);
     })();
     </script>
