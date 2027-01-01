@@ -6213,6 +6213,36 @@ html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
   html body{visibility:visible!important}
   #siteLoader{display:none!important}
 </style></noscript>
+<style id="loader-to-site-transition">
+
+/* SMOOTH HANDOFF FROM LOADER TO PORTFOLIO */
+body > :not(#siteLoader){
+  transition:opacity 900ms ease, filter 900ms ease!important;
+}
+html:not(.loader-already-shown) body > :not(#siteLoader){
+  opacity:0!important;
+  filter:blur(7px)!important;
+  visibility:hidden!important;
+}
+html.loader-already-shown body > :not(#siteLoader){
+  opacity:1!important;
+  filter:blur(0)!important;
+  visibility:visible!important;
+}
+#siteLoader{
+  transition:opacity 850ms cubic-bezier(.22,.75,.25,1), visibility 850ms ease!important;
+  will-change:opacity;
+}
+#siteLoader.loader-hidden{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body > :not(#siteLoader),#siteLoader{transition:none!important;filter:none!important}
+}
+
+</style>
 </head>
 
 <body>
