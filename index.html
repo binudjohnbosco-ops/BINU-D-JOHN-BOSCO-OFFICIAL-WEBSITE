@@ -6372,6 +6372,33 @@ html.loader-already-shown [class*="reveal"] {
 html.loader-already-shown #siteLoader {display:none!important}
 </style>
 
+
+<style id="visible-moving-background-fix">
+/* Keep animated scenery above the body paint, but behind all page content. */
+html.loader-already-shown body {
+    position: relative !important;
+    isolation: isolate !important;
+    background: #080d18 !important;
+}
+html.loader-already-shown body::before {
+    z-index: 0 !important;
+}
+html.loader-already-shown .background-glow,
+html.loader-already-shown #particles {
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+html.loader-already-shown body > :not(.background-glow):not(#particles):not(#siteLoader):not(#scrollProgress):not(#topButton):not(.navbar) {
+    position: relative;
+    z-index: 1;
+}
+html.loader-already-shown .navbar,
+html.loader-already-shown #scrollProgress,
+html.loader-already-shown #topButton {
+    z-index: 20 !important;
+}
+html.loader-already-shown #siteLoader { z-index: 99999 !important; }
+</style>
 </head>
 
 <body>
