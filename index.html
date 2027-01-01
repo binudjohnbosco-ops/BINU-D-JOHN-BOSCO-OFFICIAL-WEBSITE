@@ -8004,6 +8004,44 @@ body{--nav-glow:rgba(83,232,255,.22)}
 html:not(.loader-already-shown) body{visibility:hidden!important}
 html:not(.loader-already-shown) body>#siteLoader{visibility:visible!important}
 
+
+/* LOADER-ONLY FIRST VIEW: keep every portfolio element completely hidden */
+html:not(.loader-already-shown),
+html:not(.loader-already-shown) body {
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  margin:0!important;
+  overflow:hidden!important;
+  background:#050914!important;
+}
+html:not(.loader-already-shown) body {
+  visibility:hidden!important;
+}
+html:not(.loader-already-shown) body > :not(#siteLoader) {
+  visibility:hidden!important;
+  display:none!important;
+}
+html:not(.loader-already-shown) body > #siteLoader {
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483647!important;
+  display:flex!important;
+  visibility:visible!important;
+  width:100vw!important;
+  height:100dvh!important;
+  min-height:100vh!important;
+  margin:0!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+}
+html:not(.loader-already-shown) body > #siteLoader.loader-hidden {
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transition:opacity .8s ease, visibility .8s ease!important;
+}
+
 </style>
 
 
